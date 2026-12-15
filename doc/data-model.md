@@ -1,11 +1,11 @@
-# Data Model: Learning Game
+# Data Model: Benten's Labyrinth
 
 Four areas, connected only by IDs:
 
 - **Content:** read-only, loaded from the question bank JSON files. Can be regenerated at any time.
 - **Progress:** saved in the progress JSON file. Refers to content only by ID (SAVE-03).
 - **Game data:** fixed definitions that ship with the game (enemy types, themes, the player character and their sprites). Not generated, not saved.
-- **Run:** exists only while a run is in progress, never saved (see open issue 11).
+- **Run:** the state of a run in progress. Saved into the progress file only when the player saves manually (SAVE-07).
 
 ```mermaid
 classDiagram
@@ -130,6 +130,7 @@ classDiagram
       +int credits
       +float startTime
       +int failures
+      +Vector2 playerPosition
     }
     class Maze {
       +int columns
@@ -318,8 +319,13 @@ classDiagram
 - **A room and its content are separate.** `Room` is the place in the maze (position, connections, visited). `RoomContent` is what happens there, with one subclass per room type. The maze generator builds the grid of rooms first and then assigns contents. Each content implements `enter(run)`, which triggers it on entry (ROOM-16): the Lernziel room opens the book, the shop opens its offers, the trap fires. In Godot, each content type becomes its own scene and script. There is no room type enum: the subclass is the type.
 - **When a Lernziel room counts as cleared:** before the first clear, when its Lernziel is learned (DUN-09); on replays, only when its enemy was defeated in this run (DUN-10). `isCleared(run)` combines both. **The boss room is sealed** on a first-clear run until all Lernziel rooms are cleared (DUN-07), so `isSealed(run)` is calculated too.
 - **`answeredOnce`** remembers which questions were already answered in this run, so only the first answer updates the step (SRS-13). **`failedThisRun`** feeds the rest room (ROOM-12).
-- **The run is not saved.** If open issue 11 decides that a run in progress survives closing the game, the Run namespace moves into the progress file.
+- **A run can be saved manually** from the in-game menu (SAVE-07). Then the whole Run namespace (maze, rooms and their contents, player with position and HP, inventory, credits, cleared rooms) is written into the progress file, and continuing restores it exactly. Without a manual save, a run is lost when the game is closed.
 - **Enemy type vs. enemy:** `EnemyType` is the fixed definition (name, kind, theme, sprites). `Enemy` is one instance in a run with its HP and whether it is golden or a veteran. `currentSprite()` picks the matching sprite from its type: golden, veteran or normal. The same split applies to `PlayerCharacter` (definition) and `Player` (HP in this run). The fight no longer stores enemy HP itself: it fights against one `Enemy`.
 - **Themes** group enemy types, for example a math theme with its own boss (THEME-01). Which subject uses which theme is set in the config. An enemy type can appear in several themes (aggregation), for example general room enemies.
 - **Animations** (idle, hit, defeated, appearing in smoke) are not part of the data model. They belong to the Godot scenes, which read the sprite from `currentSprite()`.
-- **Config values** (HP, fail ratios, intervals, prices and so on) are not part of the data model. They live in the config file (CFG-01).
+- **Config values** (HP, fail ratios, intervals, prices and so on) are not part of the data model.
+
+## Expected later changes (art direction of 20.11.2026, not modeled yet)
+
+- `PlayerCharacter` (Kagari, the only playable character) will need more than one sprite: walking sprites per direction, a portrait, and illustrations looked up by situation (for example shop, victory, defeat, one per item cut-in). It stays game data, separate from all game rules.
+- Content, progress and run state are not affected. They live in the config file (CFG-01).

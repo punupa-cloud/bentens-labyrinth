@@ -27,8 +27,11 @@ A dungeon-crawler study game built from the summaries:
 - **Mistake budget:** S is calculated once per run from player HP 100, the fail ratio (0.3 until the first clear, 0.2 on replays) and the number of room and boss questions. All fights use the same S. On replays every room entered is a fight, so rushing means a short path and quick wins. Enemies look like veterans on replays.
 - **Second-try correct** keeps a question on its Leitner step; first-try correct moves it up, a failure resets it.
 - **Multiple choice:** a pool of 5 to 6 distractors (3 shown at random), each with a why-wrong explanation.
-- **Movement:** arrow keys move one room at a time, no steps inside rooms. Entering a room opens a book with the Lernziel's cards; closing it summons the room enemy in a puff of smoke and starts the fight. Special rooms trigger on entry.
-- **Visual style:** full pixel art, chibi anime characters, top-down view like Torneko's Great Adventure with neighbouring rooms dimmed, fights on the map.
+- **Movement:** walk freely through rooms (11×8 tiles) and corridors with the arrow keys. Entering a room opens a book with the Lernziel's cards; closing it summons the room enemy in a puff of smoke and switches to the fight screen. Special rooms trigger on entry.
+- **Fight screen:** separate screen with Kagari left, the enemy right, HP bars, item slots, the question section with a clock-style countdown, and a top bar with HP, credits, location and the menu (Continue, Manual save, Main menu). After each fight a result screen lists all questions (correct, failed, skipped) with explanations.
+- **Saving a run:** a run in progress can be saved manually from the menu.
+- **Visual style:** pixel art at 480×270 (×4 to 1920×1080) in three detail grades: top-down exploration sprites (Kagari 32×44) like Torneko's Great Adventure with neighbouring rooms dimmed, combat sprites on the fight screen (about 64×104), and illustrations for the result screen, shop and other screens (up to about 144×216). The countdown pauses during a cut-in, and illustrations are always optional. ChatGPT draws the source art, Claude converts it into pixel art (`art-assets.md`).
+- **Hero:** Kagari, the Ink-Brush Lancer, the only playable character (design sheet exists).
 - **Maze:** a grid of rooms with random connections and Lernziel placement every run, dark unexplored rooms, adjacent rooms lit, hidden boss room. Boss sealed until all rooms are cleared on the first clear, open on replays.
 - **Items:** health potion, speed boots, sword (free skip, counts as failed for spaced repetition), glasses (see the Lernziel's cards under time pressure, counts like a second-try answer). Dropped by golden enemies or found in the shop and special rooms, max 3, last one run. Items never let you win without knowing the answers.
 - **Credits:** earned by correct answers, spent in the shop, last one run.
@@ -70,7 +73,7 @@ A dungeon-crawler study game built from the summaries:
 2. Simple fight scene in Godot: timed questions, damage, HP, answer screen.
 3. Save progress locally and add session-based scheduling.
 4. Full boss fight for one week.
-5. Dungeon floor: random room grid, room-by-room movement, book and room enemies.
+5. Dungeon floor: random room grid, walking, book, room enemies and saving a run.
 6. Items, credits, special rooms and records.
 7. Skill tree.
 8. Extend the summary skill to generate the JSON automatically.

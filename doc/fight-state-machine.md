@@ -20,8 +20,8 @@ stateDiagram-v2
 
   [*] --> Intro : fight started
   note left of Intro
-    Starts when the book is closed,
-    or when an elite or boss room is entered
+    The enemy appears in a puff of smoke
+    and the game switches to the fight screen
   end note
 
   Intro : entry / show "A {enemy name} appeared!"
@@ -33,7 +33,8 @@ stateDiagram-v2
   AwaitingAnswer : use_item(glasses) / show the Lernziel's cards
   note right of AwaitingAnswer
     Items need to be in the inventory.
-    The timer keeps running while they are used.
+    The timer keeps running while they are used,
+    except during an item's cut-in (VIS-11).
   end note
 
   AwaitingAnswer --> checkAnswer : submit(answer)
@@ -58,8 +59,8 @@ stateDiagram-v2
   enemyCheck --> AwaitingAnswer : [enemy HP > 0] / next question
   enemyCheck --> Won : [enemy HP = 0]
 
-  Won : entry / show results
-  Lost : entry / show results, end run
+  Won : entry / open the result screen
+  Lost : entry / open the result screen, end run
   Won --> [*] : continue
   Lost --> [*] : continue
 ```
@@ -86,7 +87,7 @@ stateDiagram-v2
 | Awaiting answer | timeout | | hero takes the rest of S | full damage check |
 | Awaiting answer | skip | | hero takes the rest of S | full damage check |
 | Awaiting answer | use_item(sword) | has sword | no damage, question counts as failed | Answer screen |
-| Awaiting answer | use_item(potion / boots / glasses) | has the item | item effect (internal, state does not change) | Awaiting answer |
+| Awaiting answer | use_item(potion / boots / glasses) | has the item | play cut-in with the countdown paused, then item effect (internal, state does not change) | Awaiting answer |
 | half damage check | | hero HP > 0 | second try, timer keeps running | Awaiting answer |
 | half damage check | | hero HP = 0 | | Lost |
 | full damage check | | hero HP > 0 | | Answer screen |
@@ -102,4 +103,5 @@ stateDiagram-v2
 - **"The rest of S":** failing a question costs exactly S in total (FIGHT-03). After a wrong first try on a fill-in-the-blank question the hero has already taken S/2, so a second wrong try, a timeout or a skip only costs the other S/2.
 - **The enemy takes 1 damage per correct answer,** not S. Enemy HP is the number of questions (FIGHT-02).
 - **Every answer also updates spaced repetition** (first answer per question and run only, SRS-13). This happens in the same actions and is left out of the diagram to keep it readable. A sword skip counts as failed, a glasses-assisted correct answer like a second try.
+- **Cut-ins pause the countdown.** Every item use first plays a short cut-in (at most about 1 second). The countdown is paused and input is blocked while it plays, so items never cost question time (VIS-11). The sword's cut-in plays before the answer screen.
 - **"Draw next question"** applies the boots: if boots are active, the time limit is 1.5 times longer and the boots counter goes down by one.

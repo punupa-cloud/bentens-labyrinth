@@ -1,0 +1,38 @@
+GIMP Palette
+Name: Kagari shading ramps (palette v2.1 subset)
+Columns: 4
+# One row per material: deep shadow, shadow, base, highlight (dark to light).
+# A material without a role leaves it out. Only palette v2.1 colours.
+ 20  18  29	Outline / black fabric shadow
+ 43  39  52	Black fabric base (haori, shorts)
+ 64  61  73	Black fabric soft highlight (palette v2.1)
+ 86  84  95	Black fabric highlight (folds, collar lines)
+ 88  54 108	Hair shadow
+109  75 134	Hair base
+134  96 160	Hair highlight
+201 148 121	Skin deep shadow
+227 178 150	Skin shadow
+247 216 192	Skin base
+138 139 148	White deep shadow
+199 197 206	White shadow
+244 239 230	White base (mask, top, wraps, bristles)
+122  46  27	Red deep shadow
+166  42  34	Red shadow
+216  64  46	Red base (lining, lock, ribbons, straps, ink tip)
+240  95  74	Red highlight
+143 100  36	Gold deep shadow
+184 134  55	Gold shadow
+233 183  68	Gold base (obi, hem, brush cap, ferrule)
+246 200  94	Gold highlight
+ 38  55  66	Blue deep shadow
+ 65  94 143	Blue shadow
+ 91 127 214	Blue base (ink pot)
+131 185 220	Blue highlight
+107  30  60	Wood shadow (geta, brush shaft)
+122  46  27	Wood base (geta, brush shaft)
+161  79  42	Wood highlight
+240 160  86	Eye amber
+230 138  53	Eye orange
+255 212 119	Eye light
+154  58  94	Mouth
+233 149 154	Blush (cheeks only)
