@@ -11,8 +11,14 @@ config_version=5
 [application]
 
 config/name="Benten's Labyrinth"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="BentensLabyrinth"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Config="*uid://cs33wrmvrl0vi"
 
 [display]
 

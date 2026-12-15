@@ -47,7 +47,7 @@ A dungeon-crawler study game built from the summaries:
 - **Difficulty scale:** 1 to 3 (recall, understanding, application).
 - **Mastered:** a Lernziel is mastered when all its questions are at Leitner step 3 or higher.
 - **Review cap:** off by default, decided after testing.
-- **Data source:** the summary skill will be extended to also write a JSON question bank next to each summary. The game only reads the JSON. The format is in the requirements, section 5.2.
+- **Data source:** the summary skill will be extended to also write a JSON question bank into the game's content folder. The game only reads the JSON. The format is in the requirements, section 5.2.
 - **I build the game myself.** Claude acts as a mentor, not as the builder (see below).
 
 ## Still Open

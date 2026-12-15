@@ -90,7 +90,7 @@ There is one user: me, a part-time Informatik student. Typical usage is short se
 
 ### 2.5 Assumptions and Dependencies
 
-- The summary skill will be extended to output a question bank JSON next to each summary.
+- The summary skill will be extended to output a question bank JSON into the game's content folder.
 - Each summary contains Lernziele and page references.
 - Generated questions are checked by me before use.
 
@@ -361,7 +361,7 @@ Design rule: items make mistakes cheaper, but never let the player win without k
 
 | ID | Requirement | Prio |
 |---|---|---|
-| GEN-01 | The summary skill shall be extended to write a question bank JSON next to each summary. | S |
+| GEN-01 | The summary skill shall be extended to write a question bank JSON into the game's content folder (`user://content/`). | S |
 | GEN-02 | Generated question banks shall follow the schema in section 5.2. | S |
 | GEN-03 | Generated IDs shall be stable when a question bank is regenerated for the same material. | S |
 | GEN-04 | Generated multiple choice questions shall have 5 to 6 plausible distractors (e.g. common misconceptions, related terms, typical mistakes), each with a `why_wrong` explanation. | S |

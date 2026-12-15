@@ -166,7 +166,7 @@ Different time limits per type keep the timer from punishing conceptual question
 
 ## Data Source: Summary Skill
 
-The summaries are created with the summary skill (Lernziele, summary with LZ and page references, control summary per page). The plan is to extend the skill so it also writes a JSON question bank next to each summary. The game then reads only the JSON and never has to parse Word or PDF files.
+The summaries are created with the summary skill (Lernziele, summary with LZ and page references, control summary per page). The plan is to extend the skill so it also writes a JSON question bank into the game's content folder. The game then reads only the JSON and never has to parse Word or PDF files.
 
 ### Question Bank Format
 

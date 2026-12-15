@@ -174,7 +174,7 @@ res://
 └── tests/         GUT unit tests for core/
 ```
 
-- **Question banks live outside `res://`**, in a content folder whose path is set in the config. Then a new week is just a new file (DATA-03), without touching the Godot project.
+- **Question banks live in `user://content/`** (on Windows `AppData\Roaming\BentensLabyrinth\content`), one file per subject and week, for example `DMATH-W1.json`. The folder is set in the config (`content_dir`). Then a new week is just a new file (DATA-03), without touching the Godot project. The main menu gets an "Open content folder" button. Tests use their own files in `tests/fixtures/`.
 - **Progress** is saved in `user://` (SAVE-01).
 - **Tests:** GUT (Godot Unit Test) runs the unit tests for `core/` inside Godot, from the editor panel or the command line (NFR-04). Test scripts extend `GutTest` and live in `tests/`. Use the GUT version that matches the Godot version.
 

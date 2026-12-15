@@ -1,0 +1,9 @@
+{
+	"content_dir": "user://content",
+	"time_limits": {
+		"true_false": 5,
+		"multiple_choice": 10,
+		"matching": 15,
+		"fill_blank": 15
+	}
+}
