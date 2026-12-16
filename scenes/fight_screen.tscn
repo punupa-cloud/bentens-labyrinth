@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://q1ac5sevrynj"]
+
+[ext_resource type="Script" uid="uid://clj7sgu5g0u5p" path="res://scenes/fight_screen.gd" id="1_gywxq"]
+
+[sub_resource type="Theme" id="Theme_ks5am"]
+default_font_size = 8
+
+[node name="FightScreen" type="Control" unique_id=511253721]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ks5am")
+script = ExtResource("1_gywxq")
+
+[node name="Background" type="ColorRect" parent="." unique_id=273275275]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16862746, 0.15294118, 0.20392157, 1)
+
+[node name="Kagari" type="AnimatedSprite2D" parent="." unique_id=1450363268]
+unique_name_in_owner = true
+position = Vector2(80, 105)
+
+[node name="Enemy" type="ColorRect" parent="." unique_id=1876873217]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 122.0
+offset_right = 428.0
+offset_bottom = 170.0
+color = Color(0.3372549, 0.32941177, 0.37254903, 1)
+
+[node name="HeroLabel" type="Label" parent="." unique_id=1234393322]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 48.0
+offset_bottom = 16.0
+text = "Kagari 100 HP"
+
+[node name="EnemyLabel" type="Label" parent="." unique_id=731833201]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 340.0
+offset_top = 4.0
+offset_right = 380.0
+offset_bottom = 16.0
+text = "Gegner 7/7"
+
+[node name="QuestionPanel" type="PanelContainer" parent="." unique_id=988317388]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -96.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="QuestionPanel" unique_id=1309337174]
+layout_mode = 2
+
+[node name="QuestionLabel" type="Label" parent="QuestionPanel/VBoxContainer" unique_id=1434617079]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Frage?"
+autowrap_mode = 3
+
+[node name="TimerBar" type="ProgressBar" parent="QuestionPanel/VBoxContainer" unique_id=954947226]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+show_percentage = false
+
+[node name="Options" type="GridContainer" parent="QuestionPanel/VBoxContainer" unique_id=1095230170]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="Button" type="Button" parent="QuestionPanel/VBoxContainer/Options" unique_id=1136288256]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Option"
+
+[node name="Button2" type="Button" parent="QuestionPanel/VBoxContainer/Options" unique_id=1500015852]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Option"
+
+[node name="Button3" type="Button" parent="QuestionPanel/VBoxContainer/Options" unique_id=874952791]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Option"
+
+[node name="Button4" type="Button" parent="QuestionPanel/VBoxContainer/Options" unique_id=1649448533]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Option"
+
+[node name="SkipButton" type="Button" parent="QuestionPanel/VBoxContainer" unique_id=1170259075]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Überspringen"
+
+[node name="MessagePanel" type="PanelContainer" parent="." unique_id=1166392531]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -96.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MessagePanel" unique_id=111325054]
+layout_mode = 2
+
+[node name="MessageLabel" type="Label" parent="MessagePanel/VBoxContainer" unique_id=1420664396]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nachricht"
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="MessagePanel/VBoxContainer" unique_id=1480204041]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Weiter"
