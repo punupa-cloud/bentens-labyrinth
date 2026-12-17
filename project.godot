@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Benten's Labyrinth"
-run/main_scene="uid://q1ac5sevrynj"
+run/main_scene="uid://cr71at00rb2nq"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="BentensLabyrinth"
 config/features=PackedStringArray("4.7", "GL Compatibility")
