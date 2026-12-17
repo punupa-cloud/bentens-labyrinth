@@ -1,5 +1,7 @@
 extends Node
 
+const ARCHIVE_DIR := "archive"
+
 var _weeks: Dictionary = {}
 var _lernziele: Dictionary = {}
 var _questions: Dictionary = {}
@@ -27,6 +29,8 @@ func _find_json_files(dir: String) -> Array[String]:
 		if file_name.get_extension() == "json":
 			files.append(dir.path_join(file_name))
 	for sub_dir in DirAccess.get_directories_at(dir):
+		if sub_dir == ARCHIVE_DIR:
+			continue
 		files.append_array(_find_json_files(dir.path_join(sub_dir)))
 	files.sort()
 	return files
