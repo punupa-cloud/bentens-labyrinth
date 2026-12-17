@@ -1,0 +1,5 @@
+[gd_resource type="Theme" format=3 uid="uid://c6lfdtexhq5wh"]
+
+[resource]
+resource_name = "main_theme"
+default_font_size = 8

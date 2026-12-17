@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://clj7sgu5g0u5p" path="res://scenes/fight_screen.gd" id="1_gywxq"]
 
-[sub_resource type="Theme" id="Theme_ks5am"]
-default_font_size = 8
-
 [node name="FightScreen" type="Control" unique_id=511253721]
 layout_mode = 3
 anchors_preset = 15
@@ -12,7 +9,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_ks5am")
 script = ExtResource("1_gywxq")
 
 [node name="Background" type="ColorRect" parent="." unique_id=273275275]

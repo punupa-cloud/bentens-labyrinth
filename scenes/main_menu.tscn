@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cr71at00rb2nq"]
+
+[node name="MainMenu" type="Control" unique_id=725069572]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1717175871]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16862746, 0.15294118, 0.20392157, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1246419553]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 56.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 16
+text = "Benten's Labyrinth"
+
+[node name="Subjects" type="HBoxContainer" parent="." unique_id=1242694251]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 84.0
+offset_bottom = 64.0
+
+[node name="Button" type="Button" parent="Subjects" unique_id=933102032]
+layout_mode = 2
+text = "DMATH"
+
+[node name="Button2" type="Button" parent="Subjects" unique_id=1588174317]
+layout_mode = 2
+text = "PMB"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1889255920]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 68.0
+offset_right = 464.0
+offset_bottom = 232.0
+horizontal_scroll_mode = 0
+
+[node name="Lernziele" type="VBoxContainer" parent="ScrollContainer" unique_id=630240489]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="ScrollContainer/Lernziele" unique_id=1883400766]
+layout_mode = 2
+text = "W1  "
+alignment = 0
+
+[node name="Button2" type="Button" parent="ScrollContainer/Lernziele" unique_id=1140354202]
+layout_mode = 2
+text = "Lernziel  "
+alignment = 0
+
+[node name="Button3" type="Button" parent="ScrollContainer/Lernziele" unique_id=2031112031]
+layout_mode = 2
+text = "(7 Fragen)"
+alignment = 0
+
+[node name="ContentFolderButton" type="Button" parent="." unique_id=222094845]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 240.0
+offset_right = 24.0
+offset_bottom = 248.0
+text = "Content-Ordner öffnen"
+
+[node name="StatusLabel" type="Label" parent="." unique_id=779775019]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 180.0
+offset_top = 244.0
+offset_right = 220.0
+offset_bottom = 256.0
+text = "Status"
