@@ -68,8 +68,10 @@ func _refresh() -> void:
 		Fight.State.ANSWER_SCREEN:
 			_show_answer()
 		Fight.State.WON:
+			GameFlow.end_fight(fight.first_results)
 			_show_message("Gewonnen!", "Zum Menü")
 		Fight.State.LOST:
+			GameFlow.end_fight(fight.first_results)
 			_show_message("Verloren...", "Zum Menü")
 
 func _on_answer(value: Variant) -> void:

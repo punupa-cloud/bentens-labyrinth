@@ -36,7 +36,7 @@ func _show_lernziele(subject: String) -> void:
 			var button := Button.new()
 			button.text = "W%d  %s  (%d Fragen)" % [week_number, lz["title"], lz["questions"].size()]
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			button.pressed.connect(GameFlow.start_fight.bind(lz["id"]))
+			button.pressed.connect(GameFlow.start_fight.bind(subject, lz["id"]))
 			lernziele_box.add_child(button)
 
 func _open_content_folder() -> void:
