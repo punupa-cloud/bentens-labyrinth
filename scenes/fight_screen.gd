@@ -133,7 +133,7 @@ func _show_answer() -> void:
 	_show_message(text, "Weiter")
 
 func _card_for(q: Question) -> Dictionary:
-	for card in lernziel.get("cards", []):
+	for card in ContentDB.lernziel(ContentDB.lernziel_of(q.id)).get("cards", []):
 		if int(card["page"]) == q.page:
 			return card
 	return {}

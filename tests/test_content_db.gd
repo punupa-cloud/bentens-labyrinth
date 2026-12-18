@@ -27,3 +27,7 @@ func test_question_lookup():
 func test_unknown_lookups_are_empty():
 	assert_eq(db.weeks("PMB"), [])
 	assert_true(db.week("DMATH", 99).is_empty())
+
+func test_lernziel_of_question():
+	assert_eq(db.lernziel_of("DMATH-W1-LZ1-Q2"), "DMATH-W1-LZ1")
+	assert_eq(db.lernziel_of("DOES-NOT-EXIST"), "")
