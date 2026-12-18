@@ -1,5 +1,6 @@
 {
 	"content_dir": "user://content",
+	"progress_file": "user://progress.json",
 	"player_max_hp": 100,
 	"fail_ratio_first_clear": 0.3,
 	"fail_ratio_replay": 0.2,

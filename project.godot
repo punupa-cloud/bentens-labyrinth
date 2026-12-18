@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 Config="*uid://cs33wrmvrl0vi"
 ContentDB="*uid://fgivx1m3j3fd"
 GameFlow="*uid://bg65mgf8ce0gy"
+ProgressStore="*uid://bdmq6nggrqjeg"
 
 [display]
 
