@@ -54,3 +54,21 @@ func test_is_due():
 	assert_true(Scheduler.is_due({"step": 1, "due": 3}, 5))
 	assert_false(Scheduler.is_due({"step": 1, "due": 6}, 5))
 	assert_false(Scheduler.is_due({}, 5))
+
+func test_first_session_is_1():
+	var s := Scheduler.start_session({}, "2026-12-18")
+	assert_eq(s["session"], 1)
+	assert_eq(s["last_date"], "2026-12-18")
+
+func test_new_day_increases_session():
+	var s := Scheduler.start_session({"session": 4, "last_date": "2026-12-17"}, "2026-12-18")
+	assert_eq(s["session"], 5)
+	assert_eq(s["last_date"], "2026-12-18")
+
+func test_same_day_keeps_session():
+	var s := Scheduler.start_session({"session": 4, "last_date": "2026-12-18"}, "2026-12-18")
+	assert_eq(s["session"], 4)
+
+func test_long_break_still_counts_one():
+	var s := Scheduler.start_session({"session": 4, "last_date": "2026-11-01"}, "2026-12-18")
+	assert_eq(s["session"], 5)

@@ -23,3 +23,11 @@ static func is_due(progress: Dictionary, session: int) -> bool:
 static func _place(p: Dictionary, step: int, session: int) -> void:
 	p["step"] = step
 	p["due"] = session + INTERVALS[step]
+	
+static func start_session(subject_progress: Dictionary, today: String) -> Dictionary:
+	var s := subject_progress.duplicate(true)
+	if s.get("last_date", "") == today:
+		return s
+	s["session"] = int(s.get("session", 0)) + 1
+	s["last_date"] = today
+	return s
