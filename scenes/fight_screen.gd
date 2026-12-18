@@ -47,13 +47,10 @@ func _process(delta: float) -> void:
 # --- Fight flow ---
 
 func _start_fight() -> void:
-	var subjects := ContentDB.subjects()
-	if subjects.is_empty():
-		_show_message("Keine Fragen gefunden. Lege eine Fragenbank in den Content-Ordner.", "")
+	lernziel = ContentDB.lernziel(GameFlow.lernziel_id)
+	if lernziel.is_empty():
+		_show_message("Kein Lernziel gewählt.", "Zum Menü")
 		return
-	var subject: String = subjects[0]
-	var week_number: int = ContentDB.weeks(subject)[0]
-	lernziel = ContentDB.week(subject, week_number)["lernziele"][0]
 	var questions := ContentDB.questions_for(lernziel["id"])
 	questions.shuffle()
 	var max_hp := int(Config.get_value("player_max_hp", 100))
@@ -71,9 +68,9 @@ func _refresh() -> void:
 		Fight.State.ANSWER_SCREEN:
 			_show_answer()
 		Fight.State.WON:
-			_show_message("Gewonnen!", "Nochmal")
+			_show_message("Gewonnen!", "Zum Menü")
 		Fight.State.LOST:
-			_show_message("Verloren...", "Nochmal")
+			_show_message("Verloren...", "Zum Menü")
 
 func _on_answer(value: Variant) -> void:
 	var correct := fight.submit(value)
@@ -86,12 +83,11 @@ func _on_skip() -> void:
 	_refresh()
 
 func _on_continue() -> void:
-	match fight.state:
-		Fight.State.ANSWER_SCREEN:
-			fight.continue_after_answer()
-		Fight.State.WON, Fight.State.LOST:
-			get_tree().reload_current_scene()
-			return
+	if fight == null or fight.state in [Fight.State.WON, Fight.State.LOST]:
+		GameFlow.to_main_menu()
+		return
+	if fight.state == Fight.State.ANSWER_SCREEN:
+		fight.continue_after_answer()
 	_refresh()
 
 # --- Showing things ---
