@@ -24,3 +24,13 @@ func end_fight(results: Dictionary) -> void:
 func to_main_menu() -> void:
 	lernziel_id = ""
 	get_tree().change_scene_to_file(MAIN_MENU)
+
+func due_count(subject_code: String) -> int:
+	var next := Scheduler.start_session(ProgressStore.subject_progress(subject_code), Time.get_date_string_from_system())
+	var count := 0
+	for week_number in ContentDB.weeks(subject_code):
+		for lz in ContentDB.week(subject_code, week_number)["lernziele"]:
+			for q in lz["questions"]:
+				if Scheduler.is_due(ProgressStore.question_progress(q["id"]), int(next["session"])):
+					count += 1
+	return count

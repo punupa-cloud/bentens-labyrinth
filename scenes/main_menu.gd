@@ -21,7 +21,8 @@ func _show_subjects() -> void:
 	var group := ButtonGroup.new()
 	for subject in subjects:
 		var button := Button.new()
-		button.text = subject
+		var due := GameFlow.due_count(subject)
+		button.text = subject if due == 0 else "%s  %d fällig" % [subject, due]
 		button.toggle_mode = true
 		button.button_group = group
 		button.pressed.connect(_show_lernziele.bind(subject))
