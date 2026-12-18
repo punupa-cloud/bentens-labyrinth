@@ -11,7 +11,6 @@ const HIT_MS := [150, 120, 300, 250]
 const ENEMY_NAME := "Tintenklecks"
 
 var fight: Fight
-var lernziel: Dictionary
 var time_left := 0.0
 
 @onready var kagari: AnimatedSprite2D = %Kagari
@@ -47,18 +46,27 @@ func _process(delta: float) -> void:
 # --- Fight flow ---
 
 func _start_fight() -> void:
-	lernziel = ContentDB.lernziel(GameFlow.lernziel_id)
-	if lernziel.is_empty():
-		_show_message("Kein Lernziel gewählt.", "Zum Menü")
-		return
-	var questions := ContentDB.questions_for(lernziel["id"])
+	var questions: Array[Question] = []
+	var intro := ""
+	if GameFlow.review:
+		questions = GameFlow.due_questions(GameFlow.subject, GameFlow.session)
+		intro = "Wiederholung: %d fällige Fragen" % questions.size()
+	else:
+		var lernziel := ContentDB.lernziel(GameFlow.lernziel_id)
+		if lernziel.is_empty():
+			_show_message("Kein Lernziel gewählt.", "Zum Menü")
+			return
+		questions = ContentDB.questions_for(lernziel["id"])
+		intro = "Ein %s erscheint!\n%s" % [ENEMY_NAME, lernziel["title"]]
 	questions.shuffle()
 	var max_hp := int(Config.get_value("player_max_hp", 100))
-	var ratio: float = Config.get_value("fail_ratio_first_clear", 0.3)
-	var cost := DamageCalculator.failure_cost(max_hp, questions.size(), ratio)
+	var cost := 0
+	if not GameFlow.review:
+		var ratio: float = Config.get_value("fail_ratio_first_clear", 0.3)
+		cost = DamageCalculator.failure_cost(max_hp, questions.size(), ratio)
 	fight = Fight.new(questions, max_hp, cost)
 	_update_hud()
-	_show_message("Ein %s erscheint!\n%s" % [ENEMY_NAME, lernziel["title"]], "Los!")
+	_show_message(intro, "Los!")
 
 func _refresh() -> void:
 	_update_hud()
@@ -69,7 +77,7 @@ func _refresh() -> void:
 			_show_answer()
 		Fight.State.WON:
 			GameFlow.end_fight(fight.first_results)
-			_show_message("Gewonnen!", "Zum Menü")
+			_show_message("Wiederholung geschafft!" if GameFlow.review else "Gewonnen!", "Zum Menü")
 		Fight.State.LOST:
 			GameFlow.end_fight(fight.first_results)
 			_show_message("Verloren...", "Zum Menü")
@@ -146,8 +154,10 @@ func _show_message(text: String, button_text: String) -> void:
 	continue_button.visible = button_text != ""
 
 func _update_hud() -> void:
+	hero_label.visible = not GameFlow.review
 	hero_label.text = "Kagari  %d HP" % fight.hero_hp
-	enemy_label.text = "%s  %d/%d" % [ENEMY_NAME, fight.enemy_hp, fight.enemy_max_hp]
+	var opponent := "Wiederholung" if GameFlow.review else ENEMY_NAME
+	enemy_label.text = "%s  %d/%d" % [opponent, fight.enemy_hp, fight.enemy_max_hp]
 
 # --- Kagari's animations ---
 

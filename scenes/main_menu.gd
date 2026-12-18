@@ -32,6 +32,13 @@ func _show_subjects() -> void:
 
 func _show_lernziele(subject: String) -> void:
 	_clear(lernziele_box)
+	var due := GameFlow.due_count(subject)
+	if due > 0:
+		var review_button := Button.new()
+		review_button.text = "Wiederholung  (%d fällig)" % due
+		review_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		review_button.pressed.connect(GameFlow.start_review.bind(subject))
+		lernziele_box.add_child(review_button)
 	for week_number in ContentDB.weeks(subject):
 		for lz in ContentDB.week(subject, week_number)["lernziele"]:
 			var button := Button.new()
