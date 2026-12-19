@@ -12,6 +12,7 @@ const ENEMY_NAME := "Tintenklecks"
 
 var fight: Fight
 var time_left := 0.0
+var started_ms := 0
 
 @onready var kagari: AnimatedSprite2D = %Kagari
 @onready var hero_label: Label = %HeroLabel
@@ -78,11 +79,11 @@ func _refresh() -> void:
 		Fight.State.ANSWER_SCREEN:
 			_show_answer()
 		Fight.State.WON:
-			GameFlow.end_fight(fight.first_results, true)
-			_show_message("Wiederholung geschafft!" if GameFlow.review else "Gewonnen!", "Zum Menü")
+			GameFlow.end_fight(fight.first_results, true, _elapsed_seconds())
+			_show_message("Wiederholung geschafft!" if GameFlow.review else "Gewonnen!", "Weiter")
 		Fight.State.LOST:
-			GameFlow.end_fight(fight.first_results, false)
-			_show_message("Verloren...", "Zum Menü")
+			GameFlow.end_fight(fight.first_results, false, _elapsed_seconds())
+			_show_message("Verloren...", "Weiter")
 
 func _on_answer(value: Variant) -> void:
 	var correct := fight.submit(value)
@@ -95,16 +96,24 @@ func _on_skip() -> void:
 	_refresh()
 
 func _on_continue() -> void:
-	if fight == null or fight.state in [Fight.State.WON, Fight.State.LOST]:
+	if fight == null:
 		GameFlow.to_main_menu()
+		return
+	if fight.state in [Fight.State.WON, Fight.State.LOST]:
+		GameFlow.show_result()
 		return
 	if fight.state == Fight.State.ANSWER_SCREEN:
 		fight.continue_after_answer()
 	_refresh()
 
+func _elapsed_seconds() -> int:
+	return int((Time.get_ticks_msec() - started_ms) / 1000.0)
+
 # --- Showing things ---
 
 func _show_question() -> void:
+	if started_ms == 0:
+		started_ms = Time.get_ticks_msec()
 	var q := fight.current
 	message_panel.hide()
 	question_panel.show()

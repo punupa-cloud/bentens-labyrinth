@@ -2,12 +2,14 @@ extends Node
 
 const MAIN_MENU := "res://scenes/main_menu.tscn"
 const FIGHT_SCREEN := "res://scenes/fight_screen.tscn"
+const RESULT_SCREEN := "res://scenes/result_screen.tscn"
 
 var subject := ""
 var lernziel_id := ""
 var session := 0
 var review := false
 var boss_week := 0
+var last_result: Dictionary = {}
 
 func start_fight(subject_code: String, id: String) -> void:
 	boss_week = 0
@@ -23,12 +25,13 @@ func start_review(subject_code: String) -> void:
 	_begin_session(subject_code)
 	get_tree().change_scene_to_file(FIGHT_SCREEN)
 
-func end_fight(results: Dictionary, won: bool) -> void:
+func end_fight(results: Dictionary, won: bool, seconds: int) -> void:
 	for id in results:
 		var progress := Scheduler.record_answer(ProgressStore.question_progress(id), results[id], session)
 		ProgressStore.set_question_progress(id, progress)
 	if won and boss_week > 0:
 		ProgressStore.set_floor_progress(_floor_id(subject, boss_week), {"cleared": true})
+	last_result = {"won": won, "seconds": seconds, "results": results}
 	ProgressStore.save()
 
 func to_main_menu() -> void:
@@ -78,3 +81,6 @@ func fail_ratio() -> float:
 
 func _floor_id(subject_code: String, week: int) -> String:
 	return "%s-W%d" % [subject_code, week]
+
+func show_result() -> void:
+	get_tree().change_scene_to_file(RESULT_SCREEN)
