@@ -46,6 +46,11 @@ func _show_lernziele(subject: String) -> void:
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			button.pressed.connect(GameFlow.start_fight.bind(subject, lz["id"]))
 			lernziele_box.add_child(button)
+		var boss_button := Button.new()
+		boss_button.text = "W%d  Wächter der Woche%s" % [week_number, "  (besiegt)" if GameFlow.floor_cleared(subject, week_number) else ""]
+		boss_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		boss_button.pressed.connect(GameFlow.start_boss.bind(subject, week_number))
+		lernziele_box.add_child(boss_button)
 
 func _open_content_folder() -> void:
 	var dir: String = Config.get_value("content_dir", "user://content")

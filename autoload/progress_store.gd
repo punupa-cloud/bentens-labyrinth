@@ -43,5 +43,11 @@ func subject_progress(code: String) -> Dictionary:
 func set_subject_progress(code: String, progress: Dictionary) -> void:
 	_data["subjects"][code] = progress.duplicate(true)
 
+func floor_progress(id: String) -> Dictionary:
+	return _data["floors"].get(id, {}).duplicate(true)
+
+func set_floor_progress(id: String, progress: Dictionary) -> void:
+	_data["floors"][id] = progress.duplicate(true)
+
 func _empty() -> Dictionary:
-	return {"schema_version": SCHEMA_VERSION, "subjects": {}, "questions": {}}
+	return {"schema_version": SCHEMA_VERSION, "subjects": {}, "questions": {}, "floors": {}}

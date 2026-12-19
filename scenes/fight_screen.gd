@@ -51,6 +51,9 @@ func _start_fight() -> void:
 	if GameFlow.review:
 		questions = GameFlow.due_questions(GameFlow.subject, GameFlow.session)
 		intro = "Wiederholung: %d fällige Fragen" % questions.size()
+	elif GameFlow.boss_week > 0:
+		questions = GameFlow.boss_questions()
+		intro = "Der Wächter von Woche %d erscheint!" % GameFlow.boss_week
 	else:
 		var lernziel := ContentDB.lernziel(GameFlow.lernziel_id)
 		if lernziel.is_empty():
@@ -62,8 +65,7 @@ func _start_fight() -> void:
 	var max_hp := int(Config.get_value("player_max_hp", 100))
 	var cost := 0
 	if not GameFlow.review:
-		var ratio: float = Config.get_value("fail_ratio_first_clear", 0.3)
-		cost = DamageCalculator.failure_cost(max_hp, questions.size(), ratio)
+		cost = DamageCalculator.failure_cost(max_hp, questions.size(), GameFlow.fail_ratio())
 	fight = Fight.new(questions, max_hp, cost)
 	_update_hud()
 	_show_message(intro, "Los!")
@@ -76,10 +78,10 @@ func _refresh() -> void:
 		Fight.State.ANSWER_SCREEN:
 			_show_answer()
 		Fight.State.WON:
-			GameFlow.end_fight(fight.first_results)
+			GameFlow.end_fight(fight.first_results, true)
 			_show_message("Wiederholung geschafft!" if GameFlow.review else "Gewonnen!", "Zum Menü")
 		Fight.State.LOST:
-			GameFlow.end_fight(fight.first_results)
+			GameFlow.end_fight(fight.first_results, false)
 			_show_message("Verloren...", "Zum Menü")
 
 func _on_answer(value: Variant) -> void:
@@ -156,7 +158,11 @@ func _show_message(text: String, button_text: String) -> void:
 func _update_hud() -> void:
 	hero_label.visible = not GameFlow.review
 	hero_label.text = "Kagari  %d HP" % fight.hero_hp
-	var opponent := "Wiederholung" if GameFlow.review else ENEMY_NAME
+	var opponent := ENEMY_NAME
+	if GameFlow.review:
+		opponent = "Wiederholung"
+	elif GameFlow.boss_week > 0:
+		opponent = "Wächter W%d" % GameFlow.boss_week
 	enemy_label.text = "%s  %d/%d" % [opponent, fight.enemy_hp, fight.enemy_max_hp]
 
 # --- Kagari's animations ---

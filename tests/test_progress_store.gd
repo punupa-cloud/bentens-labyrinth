@@ -48,3 +48,8 @@ func test_damaged_file_starts_empty_and_keeps_backup():
 	store.load_file(PATH)
 	assert_true(store.subject_progress("DMATH").is_empty())
 	assert_true(FileAccess.file_exists(PATH + ".bak"))
+
+func test_floor_progress():
+	assert_true(store.floor_progress("DMATH-W1").is_empty())
+	store.set_floor_progress("DMATH-W1", {"cleared": true})
+	assert_true(store.floor_progress("DMATH-W1")["cleared"])
