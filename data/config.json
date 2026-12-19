@@ -4,6 +4,7 @@
 	"player_max_hp": 100,
 	"fail_ratio_first_clear": 0.3,
 	"fail_ratio_replay": 0.2,
+	"boss_max_questions": 20,
 	"time_limits": {
 		"true_false": 5,
 		"multiple_choice": 10,
