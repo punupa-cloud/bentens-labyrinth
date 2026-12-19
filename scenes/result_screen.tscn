@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dcm52uuvso6vl"]
+
+[node name="ResultScreen" type="Control" unique_id=721716005]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1198384488]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16862746, 0.15294118, 0.20392157, 1)
+
+[node name="Portrait" type="ColorRect" parent="." unique_id=781462630]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 30.0
+offset_right = 464.0
+offset_bottom = 270.0
+color = Color(0.3372549, 0.32941177, 0.37254903, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1358142406]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 56.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 16
+text = "Victory Achieved"
+
+[node name="Stats" type="Label" parent="." unique_id=2106297654]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 56.0
+offset_bottom = 52.0
+text = "Zeit 1:23   45 % richtig"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1069730316]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 60.0
+offset_right = 300.0
+offset_bottom = 232.0
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="ScrollContainer" unique_id=1381041240]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="ScrollContainer/Rows" unique_id=891458948]
+layout_mode = 2
+text = "C  Frage?"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="ScrollContainer/Rows" unique_id=1828716393]
+layout_mode = 2
+text = "Erklärung"
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="." unique_id=1241803772]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 240.0
+offset_right = 24.0
+offset_bottom = 248.0
+text = "Zum Menu"
