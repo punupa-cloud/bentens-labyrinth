@@ -30,7 +30,7 @@ A dungeon-crawler study game built from the summaries:
 - **Movement:** walk freely through rooms (11×8 tiles) and corridors with the arrow keys. Entering a room opens a book with the Lernziel's cards; closing it summons the room enemy in a puff of smoke and switches to the fight screen. Special rooms trigger on entry.
 - **Fight screen:** separate screen with Kagari left, the enemy right, HP bars, item slots, the question section with a clock-style countdown, and a top bar with HP, credits, location and the menu (Continue, Manual save, Main menu). After each fight a result screen lists all questions (correct, failed, skipped) with explanations.
 - **Saving a run:** a run in progress can be saved manually from the menu.
-- **Visual style:** pixel art at 480×270 (×4 to 1920×1080) in three detail grades: top-down exploration sprites (Kagari 32×44) like Torneko's Great Adventure with neighbouring rooms dimmed, combat sprites on the fight screen (about 64×104), and illustrations for the result screen, shop and other screens (up to about 144×216). The countdown pauses during a cut-in, and illustrations are always optional. ChatGPT draws the source art, Claude converts it into pixel art (`art-assets.md`).
+- **Visual style:** pixel art in three detail grades: top-down exploration sprites like Torneko's Great Adventure with neighbouring rooms dimmed, combat sprites on the fight screen, and illustrations for the result screen, shop and other screens. The countdown pauses during a cut-in, and illustrations are always optional. ChatGPT draws the source art, Claude converts it into pixel art (`art-assets.md`).
 - **Hero:** Kagari, the Ink-Brush Lancer, the only playable character (design sheet exists).
 - **Maze:** a grid of rooms with random connections and Lernziel placement every run, dark unexplored rooms, adjacent rooms lit, hidden boss room. Boss sealed until all rooms are cleared on the first clear, open on replays.
 - **Items:** health potion, speed boots, sword (free skip, counts as failed for spaced repetition), glasses (see the Lernziel's cards under time pressure, counts like a second-try answer). Dropped by golden enemies or found in the shop and special rooms, max 3, last one run. Items never let you win without knowing the answers.
@@ -50,14 +50,6 @@ A dungeon-crawler study game built from the summaries:
 - **Data source:** the summary skill will be extended to also write a JSON question bank into the game's content folder. The game only reads the JSON. The format is in the requirements, section 5.2.
 - **I build the game myself.** Claude acts as a mentor, not as the builder (see below).
 
-## Still Open
-
-- Done: data model (`data-model.md`), architecture (`architecture.md`) and the fight state machine (`fight-state-machine.md`). Next: project setup and milestone 1. The game flow state machine follows at milestone 3.
-- Whether a run in progress is saved when the game is closed.
-- The actual pixel art: drawn myself or from asset packs.
-- Fine-tuning after testing: Leitner intervals, HP, fail ratios and time limits.
-- Subject-specific mechanics later (e.g. ordering proof steps for DMATH, code tracing for CODE).
-
 ## Things to Get Right Early
 
 - **Stable question IDs** (e.g. subject + week + LZ + number) so progress survives regenerating a question bank.
@@ -66,6 +58,8 @@ A dungeon-crawler study game built from the summaries:
 - **Game logic separate from the UI,** so rules can be tested without graphics.
 - **Tunable numbers in a config file,** not hardcoded.
 - Git and a private repo from day one, a short README, and tests for the scheduling logic.
+
+-> Everything done
 
 ## Milestones
 

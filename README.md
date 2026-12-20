@@ -6,12 +6,11 @@ Built with Godot 4.7.2 (GDScript) as part of the COACH module at HSLU.
 
 ## Status
 
-| Milestone | State |
-|---|---|
 | 1. Question bank format, loading and validation | Done |
 | 2. Fight scene with timer, damage, HP and answer screen, main menu | Done |
-| 3. Saving and session-based spaced repetition | Next |
-
+| 3. Saving and session-based spaced repetition, review | Done |
+| 4. Weekly boss fight and result screen | Done |
+| 5. Dungeon floor | Next |
 Full plan: [doc/learning-game-requirements.md](doc/learning-game-requirements.md), section 9.
 
 ## Running it

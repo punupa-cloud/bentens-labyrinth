@@ -261,7 +261,7 @@ Design rule: items make mistakes cheaper, but never let the player win without k
 | VIS-10 | Possible moments for illustrations (not a commitment): shop screen reactions, fight results (a reaction for a won and for a lost fight: the enemy was defeated, or the hero's HP reached 0), item activation cut-ins, entering special rooms, finding treasure, clearing a week or defeating a boss, menus. | C |
 | VIS-11 | Illustrations and cut-ins shall never use up question time. While an item's cut-in plays, the countdown is paused and input is blocked; afterwards the countdown resumes. Cut-ins are short (default at most 1 second, configurable). | M |
 | VIS-12 | Illustrations shall be purely cosmetic and optional: the game is fully playable without them, and a missing illustration simply is not shown. | M |
-| VIS-13 | Characters shall exist in three detail grades: exploration sprites (Kagari 32×44), combat sprites for the fight screen (Kagari about 64×104), and illustrations for the result screen, shop and other screens (up to about 144×216). Enemies appear in exploration only as a puff of smoke and need combat sprites only. | S |
+| VIS-13 | Characters shall exist in three detail grades: exploration sprites, combat sprites for the fight screen, and illustrations for the result screen, shop and other screens. Enemies appear in exploration only as a puff of smoke and need combat sprites only. | S |
 | VIS-14 | The base resolution shall be 480×270, scaled by a whole number (×4 to 1920×1080). Tiles are 16×16. | S |
 
 ### 3.4g Records and Presentation (REC, FX, THEME)
@@ -583,7 +583,7 @@ No open issues at the moment.
 | 6 | Definition of "mastered" | All questions of the Lernziel at Leitner step 3 or higher (TREE-03, TREE-05). |
 | 7 | Progress file format | JSON file in the Godot user data folder (SAVE-01). |
 | 8 | Art source | Generated with ChatGPT from the specifications in `art-assets.md`, then cleaned up onto the pixel grid and the fixed palette. |
-| 8a | Visual style | Full pixel art (including larger illustrations of the hero), chibi anime characters, top-down view with dimmed neighbours, fights on the map (VIS-01 to VIS-07). |
+| 8a | Visual style | Full pixel art (including larger illustrations of the hero), chibi anime characters, top-down view with dimmed neighbours. |
 | 9 | Difficulty scale | 1 to 3: recall, understanding, application (DATA-08, 5.5). |
 | 10 | Maze contents | Lernziel rooms, boss room, one shop and 1 to 3 random special rooms. No items lying in rooms (ROOM-01, ITEM-02). |
 | 11 | Saving a run in progress | Saved manually from the in-game menu (SAVE-07, NAV-03). |
@@ -595,16 +595,16 @@ No open issues at the moment.
 
 ## 9. Milestones and Traceability
 
-| # | Milestone | Main requirements |
+| # | Milestone | Main requirements | Done |
 |---|---|---|
-| 1 | Hand-written question bank (5 to 10 questions, one Lernziel) | DATA-01, DATA-06, DATA-10, QT-06, CARD-02 to CARD-05, 5.2, 5.3 |
-| 2 | Simple fight scene in Godot: timed questions, damage, HP, answer overlay | QT-01, QT-02, QT-05 to QT-08, FIGHT-01 to 14, FIGHT-17, NAV-01 |
-| 3 | Saving, session-based scheduling, review at session start | SAVE-*, SRS-01 to 07, SRS-11 to 16, FIGHT-16, NFR-04 |
-| 4 | Full boss fight for one week | BOSS-01 to 03, FIGHT-15, DATA-02 to 05 |
-| 5 | Dungeon floor: random room grid, walking, book, room enemies, saving a run | DUN-*, MOVE-*, MAZE-*, SAVE-07, NAV-03, QT-03, QT-04, QT-09 to QT-14 |
-| 6 | Items, credits, special rooms and records | ITEM-*, CRED-*, ROOM-*, REC-* |
-| 7 | Skill tree | TREE-* |
-| 8 | Summary skill generates the question bank | GEN-* |
-| 9 | Polish: feedback effects, themed bosses, final pixel art, first character illustrations | FX-*, THEME-*, VIS-* |
+| 1 | Hand-written question bank (5 to 10 questions, one Lernziel) | DATA-01, DATA-06, DATA-10, QT-06, CARD-02 to CARD-05, 5.2, 5.3 | x |
+| 2 | Simple fight scene in Godot: timed questions, damage, HP, answer overlay | QT-01, QT-02, QT-05 to QT-08, FIGHT-01 to 14, FIGHT-17, NAV-01 | x |
+| 3 | Saving, session-based scheduling, review at session start | SAVE-*, SRS-01 to 07, SRS-11 to 16, FIGHT-16, NFR-04 | x |
+| 4 | Full boss fight for one week | BOSS-01 to 03, FIGHT-15, DATA-02 to 05 | x |
+| 5 | Dungeon floor: random room grid, walking, book, room enemies, saving a run | DUN-*, MOVE-*, MAZE-*, SAVE-07, NAV-03, QT-03, QT-04, QT-09 to QT-14 |   |
+| 6 | Items, credits, special rooms and records | ITEM-*, CRED-*, ROOM-*, REC-* |   |
+| 7 | Skill tree | TREE-* |   |
+| 8 | Summary skill generates the question bank | GEN-* |   |
+| 9 | Polish: feedback effects, themed bosses, final pixel art, first character illustrations | FX-*, THEME-*, VIS-* |   |
 
 Each milestone shall result in a version that can be used for studying.

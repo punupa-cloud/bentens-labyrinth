@@ -88,10 +88,10 @@ Every floor has one shop and 1 to 3 random special rooms. They are optional, rec
 
 ## Visual Style
 
-- **Everything is pixel art, in three detail grades** (decided 21.11.2026), at a base resolution of 480×270 scaled ×4 to 1920×1080:
-  - **Exploration sprites:** top-down chibi sprites, Kagari 32×44, with walking animations for front, side and back. Rooms, items and the map UI are pixel art too.
-  - **Combat sprites:** larger and more detailed, for the fight screen, Kagari about 64×104, facing the enemy. Enemies only need combat sprites, since in exploration they only appear as a puff of smoke.
-  - **Illustrations:** the largest grade, up to about 144×216, for the result screen, the shop and other screens, for example celebrating a won fight or moping after a lost one, plus short cut-ins when an item is used. The countdown pauses during a cut-in. Introduced gradually during polish and always optional.
+- **Everything is pixel art, in three detail grades** (decided 21.11.2026).
+  - **Exploration sprites:** top-down chibi sprites with walking animations for front, side and back. Rooms, items and the map UI are pixel art too.
+  - **Combat sprites:** larger and more detailed, for the fight screen, Kagari about, facing the enemy. Enemies only need combat sprites, since in exploration they only appear as a puff of smoke.
+  - **Illustrations:** the largest grade, for the result screen, the shop and other screens, for example celebrating a won fight or moping after a lost one, plus short cut-ins when an item is used. The countdown pauses during a cut-in. Introduced gradually during polish and always optional.
   - All grades share colors, clothing, accessories and silhouette, so the character stays recognizable.
 - **The hero: Kagari, the Ink-Brush Lancer.** Mischievous, energetic and reckless. Messy dark plum hair with one red-orange ink-dipped lock, amber eyes, a small fang, a tilted white fox mask, black haori with red lining and a gold flower crest, gold obi, a blue ink pot and an oversized calligraphy-brush polearm. Her design sheet is the reference. She is the only playable character.
 - Enemies in the same chibi pixel style.
@@ -178,20 +178,4 @@ The full format with examples for every question type is in `learning-game-requi
 
 Adding a new week means generating one more JSON file. The game itself does not change.
 
-## Open Questions
 
-- Whether a run in progress is saved when the game is closed, or ends.
-- The actual pixel art: drawn myself or from asset packs.
-- Fine-tuning after testing: Leitner intervals (currently 1, 2, 4, 8 sessions), player HP, fail ratios (0.3 and 0.2) and time limits.
-- Whether some subjects get their own mechanics later (e.g. ordering proof steps for DMATH, code tracing for CODE).
-
-## Next Steps
-
-Planning, before coding:
-
-1. Data model: done, see `data-model.md`.
-2. Architecture overview: done, see `architecture.md`.
-3. State machines: the fight is done (`fight-state-machine.md`), the game flow follows at milestone 3.
-4. Detailed design for milestone 1 and the core logic (scheduler, damage formula, answer checker).
-
-Then the first milestones from the requirements: a hand-written question bank, a simple fight scene, saving and scheduling, and a full boss fight for one week.

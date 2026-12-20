@@ -67,11 +67,11 @@
 ## Detail grades
 Kagari exists in three detail grades. All three show the same design. Each grade gets its own source drawing.
 
-| Grade | Size | View | Source art |
-|---|---|---|---|
-| Exploration sprite | 32×44 | Front, back, right, left; slightly top-down chibi with a very large head | Simplified top-down views of the primary image |
-| Combat sprite | about 64×104 | Side view, facing right, fighting stance; full-body proportions, smaller head than exploration | Full-body views of the primary image |
-| Illustration | about 188×282, lower legs cut off by the screen edge | Free pose (result screen, shop) | Dynamic pose and portrait of the primary image |
+| Grade | View | Source art |
+|---|---|---|
+| Exploration sprite | Front, back, right, left; slightly top-down chibi with a very large head | Simplified top-down views of the primary image |
+| Combat sprite | Side view, facing right, fighting stance; full-body proportions, smaller head than exploration | Full-body views of the primary image |
+| Illustration | Free pose (result screen, shop), lower legs cut off by the screen edge | Dynamic pose and portrait of the primary image |
 
 ## Exploration sprite translation (design, not a literal pixel map)
 - The top-down exploration variant has a larger head, short visible body/legs, slightly visible top of head, and simplified broad hair, mask, lock, obi, bottle, brush and back flower.
