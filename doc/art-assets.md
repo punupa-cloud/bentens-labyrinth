@@ -137,6 +137,8 @@ The reference for all art, worked out with ChatGPT on 20 and 21.11.2026. Index o
 
 ## 3. What is needed when
 
+Milestone numbers follow the plan of the second build (requirements, section 9). Milestone 5 (real content) needs no art.
+
 ### Milestones 1 to 4 (content, fight screen, saving, boss fight)
 
 Nothing is required: placeholders and Godot's default UI are enough. Optional, to make the fight screen feel real early:
@@ -145,9 +147,10 @@ Nothing is required: placeholders and Godot's default UI are enough. Optional, t
 |---|---|---|
 | Kagari, combat | 80×104 per frame (attack and hit: 144×144) | Three-quarter view facing right, base pose with the brush resting across her shoulders (approved 21.11.2026). Idle (8 frames, 100/110/170/110 ms repeated, holds at the extremes; inspired by the movement quality of Bridget's idle in Guilty Gear Strive): the body sways and dips, the brush tilts with the shoulders and its tip runs a little late, and the hair follows the head step by step from root to tip. The ahoge tip trails about 1.5 frames behind the sway and dip; the red lock goes from plum to red, tapers from 3 px to a 1 px tip, bows outward and trails up to 2 frames at the tip. Done 21.11.2026 as `kagari-combat-idle-sheet-80x104.png`. **v2 (22.11.2026):** pink shadows on the mask, leg wraps and bristles replaced by light grey, bristles cream instead of pink and skin colour, stray pink removed from the hair and the mask edge, diagonal bands on the leg wraps, and the olive-brown folds on the haori changed to dark grey (rules in section 2). Poses, timing, outlines and the hair highlights unchanged. Delivered as `kagari-combat-idle-sheet-80x104-v2.png` with previews `kagari-combat-idle-v2.gif` and `kagari-combat-idle-preview-4x-v2.gif` next to the v1 files. **v3 (22.11.2026):** bare feet (the white on top of the feet, which read as socks, became skin) and a white speck at the outer end of the shorts hem removed. Delivered as `kagari-combat-idle-sheet-80x104-v3.png`, `kagari-combat-idle-v3.gif` and `kagari-combat-idle-preview-4x-v3.gif`. **v5 (22.11.2026):** new idle face: half-closed eyes (the upper lid lowered 1 row with a thick, flat black lash line, skin-shadow corners on the lower lid, a black flick at each outer corner), a small 4 px smile in #12 `#9A3A5E`, and 2 px of blush under each eye; the bangs hang 1 px lower over her right eye, and the black line between face and red lock is replaced by hair colour. The face follows the head's sway in every frame. Delivered as `kagari-combat-idle-sheet-80x104-v5.png`, `kagari-combat-idle-v5.gif` and `kagari-combat-idle-preview-4x-v5.gif` (v4 was a working step and was not delivered). **v6 (22.11.2026):** the inner top gets a clear crossed collar: two dark grey #52 `#56545F` lines from the neck that meet and continue diagonally (the overlapping panel), a narrower neck V, the haori lapping slightly over the top on the left, and a light grey #54 `#C7C5CE` shadow along the right edge under the haori. Delivered as `kagari-combat-idle-sheet-80x104-v6.png`, `kagari-combat-idle-v6.gif` and `kagari-combat-idle-preview-4x-v6.gif`. **v7 (22.11.2026):** open eyes again (the eyes from v3), because the half-lidded look is too strong to loop through a whole fight and is saved for short moments (see "Reserved expressions" in section 5). The bangs, the outer-corner flicks, the blush and the small smile from v5 stay. Delivered as `kagari-combat-idle-sheet-80x104-v7.png`, `kagari-combat-idle-v7.gif` and `kagari-combat-idle-preview-4x-v7.gif`. **v8 (04.12.2026):** completely re-shaded with the material ramps and the shading style from section 2: light from the top right, big flat planes with straight diagonal edges, the new soft grey #65 on the black fabric, and a wood ramp on the geta and brush shaft. The user cleaned the flat base by hand (straight brush shaft, simpler cap and ink pot, noise removed from shorts, legs and haori), shaded frame 1 by hand and adjusted the eyes (grey eye white on the shadow side, irises brown, orange and a bright #18 bottom row). Claude copied that shading onto frames 2 to 8, and an adversarial Codex review against frame 1 led to 57 single-pixel fixes. Poses, timing and outlines unchanged. Delivered as `kagari-combat-idle-sheet-80x104-v8.png`, `kagari-combat-idle-v8.gif` and `kagari-combat-idle-preview-4x-v8.gif`. **v9 (05.12.2026):** the red smear between the thighs and the red haori pieces beside the thighs were removed as unnecessary detail (the user cleaned frame 1 and then all 8 frames). The gap between the legs is open again with an outline, and the haori there is black fabric (#2 base, #65 soft highlight). Delivered as `kagari-combat-idle-sheet-80x104-v9.png`, `kagari-combat-idle-v9.gif` and `kagari-combat-idle-preview-4x-v9.gif`. **v10 (05.12.2026):** the sleeves are separated from the haori body by an outline (they had merged into one black shape, which also carried over into the attack frames), the haori hem gets a red stripe (#13 `#D8402E` with #37 shadow and #38 highlight), the lower haori and part of the sleeves are shaded, and a bit of the red hem shows between the thighs. The user drew it on all 8 frames; Claude closed 7 outline gaps on the right sleeve (frames 3, 5, 6). Delivered as `kagari-combat-idle-sheet-80x104-v10.png`, `kagari-combat-idle-v10.gif` and `kagari-combat-idle-preview-4x-v10.gif`. **v11 (05.12.2026):** red stripe at the end of both sleeves, as in the concept art: on her right arm (left in the image) a 2 px stripe along the sleeve opening next to the forearm (#38 at the top, #13 down the straight part, #37 along the diagonal), on the hand at her hip a 2-row band above the red lining (#37 on the left, #13 toward the lit outline) with an outline line between band and lining. The user drew it on one frame; Claude fitted it to the others. Delivered as `kagari-combat-idle-sheet-80x104-v11.png`, `kagari-combat-idle-v11.gif` and `kagari-combat-idle-preview-4x-v11.gif`. **v12 (13.12.2026)** is the canonical combat reference. All eight idle frames have separated rear locks, revised bangs and two swept tips on the viewer's right. The artist corrected frames 3 and 4 by hand. The 980 ms timing is unchanged. See [sprite sheet](Art/Combat/Idle/kagari-combat-idle-sheet-80x104-v12.png), [native loop](Art/Combat/Idle/kagari-combat-idle-v12.gif) and [4x preview](Art/Combat/Idle/kagari-combat-idle-preview-4x-v12.gif). Attack V1 (12 frames, 144×144, see section 5), Hit V1 (4 frames, 144×144, see section 5), defeated (1) |
 | One enemy, combat | about 64×64 to 96×96 | Idle (2 frames), hit (1) |
+| Training dummy, combat | about 64×64 to 96×96 | The opponent in the review, exam mode and archive, where failures cost nothing (SRS-16). A training dummy that fits the shrine setting. Idle (2 frames), hit (1) |
 | Fight backdrop | 480×about 185 | Dungeon wall and floor behind the combatants |
 
-### Milestone 5 (dungeon floor)
+### Milestone 6 (dungeon floor)
 
 | Asset | Size | Content |
 |---|---|---|
@@ -160,7 +163,7 @@ Nothing is required: placeholders and Godot's default UI are enough. Optional, t
 | Smoke puff | 32×32 to 48×48 | 4 to 6 frames, for the enemy appearing before the switch to the fight screen |
 | Book | about 420×225 | The open book for the cards, both pages, with the spine at the edge of the text area. Optional: 3 frames for flipping a page |
 
-### Milestone 6 (items, credits, special rooms)
+### Milestone 7 (items, credits, special rooms)
 
 | Asset | Size | Content |
 |---|---|---|
@@ -174,7 +177,7 @@ Nothing is required: placeholders and Godot's default UI are enough. Optional, t
 | Archive | 16×32 | Bookshelf |
 | Minimap icons | 8×8 | Shop, boss, current room |
 
-### Milestone 7 (skill tree)
+### Milestone 8 (skill tree)
 
 | Asset | Size | Content |
 |---|---|---|
@@ -191,7 +194,7 @@ Nothing is required: placeholders and Godot's default UI are enough. Optional, t
 | Kagari illustrations | about 188×282, the bottom edge of the screen cuts off the lower legs | Result screen: won (celebrating, brush raised) and lost (moping or pouting). Shop: suspicious, excited, disappointed. A neutral portrait |
 | Kagari cut-ins | about 240×90 | One per item: drinking the potion, boots, a dramatic brush swing for the sword, glasses. Short, wide banner format |
 
-**Fonts** are not generated. Use free pixel fonts: one for the UI and one monospace font for the ASCII diagrams on cards. Both must contain the Unicode math symbols the cards use (CARD-07).
+**Fonts** are not generated. Use free pixel fonts: one for the UI and one monospace font for the ASCII diagrams on cards. Both must contain the Unicode math symbols the cards use (CARD-07). The fonts are chosen in milestone 1 of the second build, before any screen is laid out, because every layout depends on them.
 
 ## 4. Workflow (decided 21.11.2026, extended 22.11.2026)
 

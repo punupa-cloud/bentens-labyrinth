@@ -14,11 +14,14 @@ classDiagram
       +String code
     }
     class Week {
+      +String subject
       +int number
+      +questions() List~Question~
     }
     class Lernziel {
       +String id
       +String title
+      +card(id) Card
     }
     class Card {
       +String id
@@ -63,7 +66,7 @@ classDiagram
 
   namespace Progress {
     class ProgressFile {
-      +int version
+      +int schemaVersion
     }
     class SubjectProgress {
       +String subjectCode
@@ -79,7 +82,7 @@ classDiagram
     class AnswerRecord {
       +int session
       +AnswerResult result
-      +AnswerMode mode
+      +FightMode mode
     }
     class LernzielProgress {
       +String lernzielId
@@ -89,7 +92,7 @@ classDiagram
     class FloorProgress {
       +String subjectCode
       +int week
-      +bool firstClearDone
+      +bool cleared
     }
     class FloorRecord {
       +int bestTimeSeconds
@@ -131,6 +134,9 @@ classDiagram
       +float startTime
       +int failures
       +Vector2 playerPosition
+      +Dictionary runResults
+      +toDict() Dictionary
+      +fromDict(data) RunState
     }
     class Maze {
       +int columns
@@ -197,9 +203,25 @@ classDiagram
       +currentSprite() String
     }
     class Fight {
-      +List~String~ queue
-      +List~String~ answeredOnce
-      +List~String~ failedThisRun
+      +FightState state
+      +List~Question~ queue
+      +Question current
+      +int heroHp
+      +int failureCost
+      +Dictionary firstResults
+      +submit(answer)
+      +timeout()
+      +skip()
+      +continueAfterAnswer()
+      +timeLimit() int
+    }
+    class FightSetup {
+      +FightMode mode
+      +List~Question~ questions
+      +int failureCost
+      +String intro
+      +String opponent
+      +bool showHp
     }
     class Inventory {
       +int capacity
@@ -214,13 +236,24 @@ classDiagram
     FIRST_TRY
     SECOND_TRY
     FAILED
+    SKIPPED
   }
-  class AnswerMode {
+  class FightMode {
     <<enumeration>>
-    FIGHT
+    LERNZIEL
     REVIEW
+    BOSS
+    ROOM
+    ELITE
     ARCHIVE
     EXAM
+  }
+  class FightState {
+    <<enumeration>>
+    AWAITING_ANSWER
+    ANSWER_SCREEN
+    WON
+    LOST
   }
   class EnemyKind {
     <<enumeration>>
@@ -288,7 +321,9 @@ classDiagram
   Player "*" --> "1" PlayerCharacter : looks like
   RunState "1" *-- "1" Inventory : contains
   Inventory "1" *-- "0..3" Item : holds
-  Fight ..> Question : question IDs
+  Fight ..> Question : queue
+  FightSetup ..> Question : questions
+  RunState ..> Question : runResults (IDs)
   Room "1" *-- "1" RoomContent : contains
   RoomContent <|-- LernzielRoom
   RoomContent <|-- BossRoom
@@ -309,7 +344,7 @@ classDiagram
 
 ## Notes on the decisions
 
-- **IDs are Strings** following the ID scheme (`DMATH-W5-LZ1-Q1`, `DMATH-W5-LZ1-C2`). Progress and run state point to content only through them.
+- **IDs are Strings** following the ID scheme (`DMATH-W5-LZ1-Q1`, `DMATH-W5-LZ1-C2`). Progress and a saved run point to content only through them. In memory, content objects reference each other directly.
 - **`type` is not an attribute of Question.** In the model the subclass is the type. In the JSON, `type` is the discriminator the loader uses to create the right subclass.
 - **`check(answer)`** is implemented by every subclass. The fight logic calls it without knowing the question type. `drawOptions` picks 3 distractors at random (QT-02).
 - **New questions have no QuestionProgress yet.** It is created with the first answer (SRS-14).
@@ -318,12 +353,18 @@ classDiagram
 - **"Lit" is calculated:** a room is lit when it or a connected neighbour was visited (MAZE-03).
 - **A room and its content are separate.** `Room` is the place in the maze (position, connections, visited). `RoomContent` is what happens there, with one subclass per room type. The maze generator builds the grid of rooms first and then assigns contents. Each content implements `enter(run)`, which triggers it on entry (ROOM-16): the Lernziel room opens the book, the shop opens its offers, the trap fires. In Godot, each content type becomes its own scene and script. There is no room type enum: the subclass is the type.
 - **When a Lernziel room counts as cleared:** before the first clear, when its Lernziel is learned (DUN-09); on replays, only when its enemy was defeated in this run (DUN-10). `isCleared(run)` combines both. **The boss room is sealed** on a first-clear run until all Lernziel rooms are cleared (DUN-07), so `isSealed(run)` is calculated too.
-- **`answeredOnce`** remembers which questions were already answered in this run, so only the first answer updates the step (SRS-13). **`failedThisRun`** feeds the rest room (ROOM-12).
+- **`firstResults` and `runResults`:** a fight keeps the first result of every question in `firstResults`. A run keeps the first result of every question across all its fights in `runResults`. After each fight, only questions not yet in `runResults` update their step (SRS-13), so the boss does not overwrite what the room fights of the same run counted. The questions with `FAILED` or `SKIPPED` in `runResults` feed the rest room (ROOM-12). Outside a run (fights from the main menu) only `firstResults` applies.
 - **A run can be saved manually** from the in-game menu (SAVE-07). Then the whole Run namespace (maze, rooms and their contents, player with position and HP, inventory, credits, cleared rooms) is written into the progress file, and continuing restores it exactly. Without a manual save, a run is lost when the game is closed.
 - **Enemy type vs. enemy:** `EnemyType` is the fixed definition (name, kind, theme, sprites). `Enemy` is one instance in a run with its HP and whether it is golden or a veteran. `currentSprite()` picks the matching sprite from its type: golden, veteran or normal. The same split applies to `PlayerCharacter` (definition) and `Player` (HP in this run). The fight no longer stores enemy HP itself: it fights against one `Enemy`.
 - **Themes** group enemy types, for example a math theme with its own boss (THEME-01). Which subject uses which theme is set in the config. An enemy type can appear in several themes (aggregation), for example general room enemies.
 - **Animations** (idle, hit, defeated, appearing in smoke) are not part of the data model. They belong to the Godot scenes, which read the sprite from `currentSprite()`.
 - **Config values** (HP, fail ratios, intervals, prices and so on) are not part of the data model.
+- **Content is loaded into objects** (updated 21.12.2026). `ContentDB` validates a bank first and then builds `Week`, `Lernziel`, `Card` and `Question` objects. A question holds direct references to its Lernziel and its card, so no lookup by ID is needed in memory. Numbers from JSON are converted to `int` once, in the constructors. Progress still refers to content only by ID.
+- **Progress stays plain dictionaries** with the shape shown in the Progress namespace. It is exactly what is saved as JSON, and `Scheduler` works on it as pure functions that return new dictionaries. `ProgressFile.schemaVersion` is checked when loading, and older files are upgraded step by step (SAVE-08).
+- **Answer results and modes are stored by name** (`"FIRST_TRY"`, `"REVIEW"`), never as numbers, so the saved history keeps its meaning when an enum changes. `SKIPPED` counts like `FAILED` for spaced repetition but is shown separately on the result screen (FIGHT-15). A timeout counts as `FAILED`.
+- **`FightSetup`** describes one fight before it starts. `GameFlow` builds it, the fight screen runs it. Review, exam and archive are fights with failure cost 0 (SRS-16), so `LOST` cannot happen there. `FightSetup.mode` is also the `mode` stored in the answer history.
+- **Recorded from the first build on, even before the floor and the skill tree exist** (SAVE-09): `LernzielProgress.learned` when a Lernziel fight is won, and `FloorProgress.cleared` plus `FloorRecord` when a boss is defeated. These cannot be reconstructed later.
+- **Game data as Godot resources:** `EnemyType`, `Theme` and `PlayerCharacter` are custom `Resource` classes, created as `.tres` files and edited in the Inspector.
 
 ## Expected later changes (art direction of 20.11.2026, not modeled yet)
 

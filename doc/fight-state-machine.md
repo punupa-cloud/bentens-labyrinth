@@ -1,6 +1,13 @@
 # State Machine: Fight (Benten's Labyrinth)
 
-One fight against one enemy (room enemy, elite or boss). Formalized from the hand-drawn version of 20.11.2026.
+One fight against one enemy (room enemy, elite or boss), or a review, exam or archive round against the training dummy. Formalized from the hand-drawn version of 20.11.2026, updated on 21.12.2026 with the lessons from the first build.
+
+## Who owns what
+
+- **`Fight` (core)** holds the states `AWAITING_ANSWER`, `ANSWER_SCREEN`, `WON` and `LOST` and gets four calls: `submit(answer)`, `timeout()`, `skip()` and `continue_after_answer()`. It decides how much time the current question gets (`time_limit()`: the question's limit, changed by the boots or a trap room) and keeps the first result of every question (`FIRST_TRY`, `SECOND_TRY`, `FAILED`, `SKIPPED`). A timeout counts as `FAILED`.
+- **The fight screen** shows the intro ("A … appeared!") before the first question, counts the time down, pauses the countdown during cut-ins (VIS-11) and calls `timeout()` at 0. `Intro` in the diagram is therefore a state of the screen, not of `Fight`.
+- **Review, exam and archive** run the same machine with failure cost 0 (SRS-16). The hero's HP never drops, so `Lost` cannot be reached.
+- **At the end** the fight screen hands `first_results` to `GameFlow`, which records them and opens the result screen (see `architecture.md`, section 6).
 
 Notation on transitions: `event [guard] / action`. The diagram uses short labels (for example `enemy −1` means the enemy takes 1 damage); the transition table below has the full wording. Diamonds are choice pseudostates: they are passed through immediately and pick the outgoing transition whose guard is true.
 

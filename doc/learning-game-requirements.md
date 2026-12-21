@@ -113,6 +113,7 @@ There is one user: me, a part-time Informatik student. Typical usage is short se
 | DATA-09 | Every multiple choice question shall have at least 3 distractors, each with `text` and `why_wrong`. Every fill-in-the-blank question shall have at least one accepted answer. | M |
 | DATA-10 | Every question's `card` shall refer to an existing card of the same Lernziel. Every Lernziel shall have at least one card. | M |
 | DATA-11 | Validation shall warn about code block lines or diagrams larger than the CARD-05 limits, without rejecting the question bank. | S |
+| DATA-12 | Question banks inside an `archive` subfolder of the content folder shall be ignored when loading. Moving a bank out of it makes it available again, and its progress is kept (SAVE-06). | S |
 
 ### 3.2 Question Types (QT)
 
@@ -185,7 +186,7 @@ A **run** is one attempt at a floor, from entering it until the boss is defeated
 | MOVE-01 | The player shall walk freely inside rooms and corridors with the arrow keys. Walls block movement; doors and corridors lead into connected rooms. | S |
 | MOVE-02 | The camera shall keep the current room in view and move to the next room when the player walks into it. Kagari has walking animations for every direction. | S |
 | MOVE-03 | The door of the sealed boss room (DUN-07) shall block the player with visible feedback. | S |
-| MOVE-04 | All fight actions shall be possible with the keyboard: number keys for answer options, Enter to confirm, one key to skip and one key per item slot. | S |
+| MOVE-04 | All fight actions shall be possible with the keyboard: number keys for answer options, Enter to confirm, one key to skip and one key per item slot. All controls, including movement, shall be defined as actions in the Godot Input Map from milestone 1 on, never as fixed keys in scripts. | S |
 
 ### 3.4b Maze (MAZE)
 
@@ -286,7 +287,7 @@ Design rule: items make mistakes cheaper, but never let the player win without k
 | CARD-04 | Every card shall name its source document and page, so a week with several documents stays unambiguous. | M |
 | CARD-05 | Diagrams on cards (e.g. graphs, trees, flows, small tables) shall be drawn as ASCII art inside Markdown code blocks. Lines are at most 48 characters wide and a diagram at most 12 lines tall (configurable, to fit the open book). Only plain ASCII characters are used in diagrams. | S |
 | CARD-06 | Code blocks shall be shown in a monospace font without line wrapping, so ASCII art keeps its shape. | S |
-| CARD-07 | The fonts used in the book shall contain every character the cards use, including the Unicode math symbols. | M |
+| CARD-07 | The fonts used in the book shall contain every character the cards use, including the Unicode math symbols. The fonts for the book and the UI shall be chosen in milestone 1, before screens are laid out, because every layout depends on them. | M |
 
 ### 3.5 Boss Fight (BOSS)
 
@@ -314,7 +315,7 @@ Design rule: items make mistakes cheaper, but never let the player win without k
 | ID | Requirement | Prio |
 |---|---|---|
 | SRS-01 | The game shall keep a separate session counter for each subject. Starting a session in a subject increases that subject's counter by 1. | M |
-| SRS-02 | Several sessions in the same subject on the same calendar day shall count as one session. | M |
+| SRS-02 | Several sessions in the same subject on the same day shall count as one session. A day starts at a configurable time (default 04:00), so studying past midnight still counts as the same day. | M |
 | SRS-03 | Each question shall store its Leitner step and the session (of its subject) on which it is next due. | M |
 | SRS-04 | When a session starts, the game shall determine due questions of that subject by comparing their due session with the subject's counter. No running timer shall be required. | M |
 | SRS-05 | A correct answer on the first try shall move the question up one Leitner step. Steps and intervals: 1 = next session, 2 = 2 sessions, 3 = 4 sessions, 4 = 8 sessions (cap). At the last step the question stays there. | M |
@@ -341,21 +342,24 @@ Design rule: items make mistakes cheaper, but never let the player win without k
 | SAVE-05 | Progress shall be saved automatically after each fight. | M |
 | SAVE-06 | Progress for questions whose ID no longer exists in any question bank shall be kept, not deleted. | S |
 | SAVE-07 | The player shall be able to save a run in progress manually from the in-game menu. Continuing a saved run restores it exactly: maze, position, HP, inventory, credits and cleared rooms. | S |
+| SAVE-08 | The progress file shall carry a `schema_version`. When a file with an older version is loaded, it shall be upgraded step by step to the current version without losing data. | M |
+| SAVE-09 | Whether a Lernziel is learned (its fight was won) and floor results (cleared, best time, fewest failures) shall be recorded from the first version that has the corresponding fight, even before the dungeon floor and the skill tree exist, because they cannot be reconstructed later. | S |
 
 ### 3.9 Configuration (CFG)
 
 | ID | Requirement | Prio |
 |---|---|---|
-| CFG-01 | Game balance values (player HP, fail ratio until first clear and on replays, time limits per type, maximum boss questions, minimum gap for returning questions, Leitner step intervals, review cap per session, boss phase difficulty weights, number of distractors shown, typo tolerance thresholds, item effects, golden enemy chance, inventory size, credit rewards, shop prices, special room counts and rewards, subject themes) shall be stored in a config file, not hardcoded. | S |
+| CFG-01 | Game balance values (player HP, fail ratio until first clear and on replays, time limits per type, maximum boss questions, minimum gap for returning questions, start of a new day for sessions (SRS-02), Leitner step intervals, review cap per session, boss phase difficulty weights, number of distractors shown, typo tolerance thresholds, item effects, golden enemy chance, inventory size, credit rewards, shop prices, special room counts and rewards, subject themes) shall be stored in a config file, not hardcoded. | S |
 | CFG-02 | Changing the config shall not require code changes. | S |
 
 ### 3.10 Navigation (NAV)
 
 | ID | Requirement | Prio |
 |---|---|---|
-| NAV-01 | The game shall have a main menu with access to: subject selection, starting a session (review, then floor), and (later) skill tree and exam mode. | M |
+| NAV-01 | The game shall have a main menu with access to: subject selection, starting a session (review, then floor), and (later) skill tree and exam mode. Until the dungeon floor exists, the main menu offers the review of due questions, a fight per Lernziel and the boss fight per week directly. | M |
 | NAV-02 | The main menu shall show how many questions are due per subject. | S |
 | NAV-03 | During a run, a menu in the top bar shall offer: Continue, Manual save, Main menu. | S |
+| NAV-04 | The main menu shall have a button that opens the content folder in the file manager. | S |
 
 ### 3.11 Content Generation (GEN)
 
@@ -519,6 +523,8 @@ Fill-in-the-blank fields:
 
 - Stored as a JSON file in the Godot user data folder.
 - Contains only progress data and IDs, never copies of content.
+- Answer results and fight modes are stored by name (for example `FIRST_TRY`, `REVIEW`), never as numbers, so old entries keep their meaning when the enums change.
+- Carries a `schema_version`; older files are upgraded when loaded (SAVE-08).
 
 ### 5.5 Difficulty Scale
 
@@ -539,18 +545,18 @@ Screens to be wireframed:
 | Screen | Purpose | Milestone |
 |---|---|---|
 | Main menu | Subject selection, modes, due count | 2 |
-| Map view | Top-down room with dimmed neighbours, Kagari walking, minimap, location, HP, credits, menu | 5 |
+| Map view | Top-down room with dimmed neighbours, Kagari walking, minimap, location, HP, credits, menu | 6 |
 | Fight screen | Top bar (HP, credits, location, menu), item slots, Kagari and enemy with HP bars, question section with clock-style countdown, skip | 2 |
 | Answer overlay | Correct answer, explanation, card with source and page | 2 |
-| Result screen | Victory or Defeat, time, score percentage, scrollable list of all questions (C, F, S) with explanations, Kagari's illustration | 2 to 4 |
-| Book overlay | The Lernziel's content cards, one card per open book, page flipping, diagrams laid out so the book's spine does not cut through them, opening and closing animation | 5 |
-| Room transitions | Camera moving to the next room, enemy appearing in smoke, transition to the fight screen | 5 |
-| In-game menu | Continue, Manual save, Main menu | 3 |
-| Glasses overlay | Content cards of the Lernziel during a question, countdown visible | 6 |
-| Shop | Items for sale, prices, credits | 6 |
-| Special room screens | Archive, treasure, elite, altar, rest room, trap | 6 |
-| Floor selection | Floors of a subject, cleared state, records | 6 |
-| Skill tree | Lernziel nodes and states | 7 |
+| Result screen | Victory or Defeat, time, score percentage, scrollable list of all questions (C, F, S) with explanations, Kagari's illustration | 4 |
+| Book overlay | The Lernziel's content cards, one card per open book, page flipping, diagrams laid out so the book's spine does not cut through them, opening and closing animation | 6 |
+| Room transitions | Camera moving to the next room, enemy appearing in smoke, transition to the fight screen | 6 |
+| In-game menu | Continue, Manual save, Main menu | 6 |
+| Glasses overlay | Content cards of the Lernziel during a question, countdown visible | 7 |
+| Shop | Items for sale, prices, credits | 7 |
+| Special room screens | Archive, treasure, elite, altar, rest room, trap | 7 |
+| Floor selection | Floors of a subject, cleared state, records | 7 |
+| Skill tree | Lernziel nodes and states | 8 |
 
 ---
 
@@ -595,16 +601,18 @@ No open issues at the moment.
 
 ## 9. Milestones and Traceability
 
+The first build (December 2026) delivered the original milestones 1 to 4 (Git tags `milestone-2` to `milestone-4` and `lernportfolio-abgabe`). The second build starts again from milestone 1 with the plan below. It reuses and refactors much of the first build. Real content (the summary skill generating banks) moved forward to milestone 5, so the game can be used with real material before the dungeon is built. Components per milestone: `architecture.md`, section 9.
+
 | # | Milestone | Main requirements | Done |
-|---|---|---|
-| 1 | Hand-written question bank (5 to 10 questions, one Lernziel) | DATA-01, DATA-06, DATA-10, QT-06, CARD-02 to CARD-05, 5.2, 5.3 | x |
-| 2 | Simple fight scene in Godot: timed questions, damage, HP, answer overlay | QT-01, QT-02, QT-05 to QT-08, FIGHT-01 to 14, FIGHT-17, NAV-01 | x |
-| 3 | Saving, session-based scheduling, review at session start | SAVE-*, SRS-01 to 07, SRS-11 to 16, FIGHT-16, NFR-04 | x |
-| 4 | Full boss fight for one week | BOSS-01 to 03, FIGHT-15, DATA-02 to 05 | x |
-| 5 | Dungeon floor: random room grid, walking, book, room enemies, saving a run | DUN-*, MOVE-*, MAZE-*, SAVE-07, NAV-03, QT-03, QT-04, QT-09 to QT-14 |   |
-| 6 | Items, credits, special rooms and records | ITEM-*, CRED-*, ROOM-*, REC-* |   |
-| 7 | Skill tree | TREE-* |   |
-| 8 | Summary skill generates the question bank | GEN-* |   |
-| 9 | Polish: feedback effects, themed bosses, final pixel art, first character illustrations | FX-*, THEME-*, VIS-* |   |
+|---|---|---|---|
+| 1 | Content: bank format, content objects, validation, config, fonts, input actions | DATA-01 to DATA-12, QT-06, CARD-01 to CARD-07, CFG-01, CFG-02, MOVE-04, 5.2, 5.3 |   |
+| 2 | Fight: fight setup, fight screen as overlay, answer screen with card and why-wrong, interim main menu | QT-01, QT-02, QT-05 to QT-08, FIGHT-01 to FIGHT-14, FIGHT-17, VIS-05, NAV-01, NAV-04, SAVE-09 (learned) |   |
+| 3 | Progress and spaced repetition: saving, sessions, review | SAVE-01 to SAVE-06, SAVE-08, SRS-01 to SRS-07, SRS-11 to SRS-16, FIGHT-16, NFR-04 |   |
+| 4 | Boss fight for one week and result screen | BOSS-01 to BOSS-03, FIGHT-15, SAVE-09 (floor results) |   |
+| 5 | Real content: the summary skill generates the question banks | GEN-* |   |
+| 6 | Dungeon floor: random room grid, walking, book, room enemies, saving a run | DUN-*, MOVE-*, MAZE-*, SAVE-07, NAV-03, QT-03, QT-04, QT-09 to QT-14 |   |
+| 7 | Items, credits, special rooms and records | ITEM-*, CRED-*, ROOM-*, REC-* |   |
+| 8 | Skill tree | TREE-* |   |
+| 9 | Polish: feedback effects, themed bosses, final pixel art, character illustrations | FX-*, THEME-*, VIS-* |   |
 
 Each milestone shall result in a version that can be used for studying.

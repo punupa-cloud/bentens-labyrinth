@@ -48,7 +48,7 @@ A dungeon-crawler study game built from the summaries:
 - **Mastered:** a Lernziel is mastered when all its questions are at Leitner step 3 or higher.
 - **Review cap:** off by default, decided after testing.
 - **Data source:** the summary skill will be extended to also write a JSON question bank into the game's content folder. The game only reads the JSON. The format is in the requirements, section 5.2.
-- **I build the game myself.** Claude acts as a mentor, not as the builder (see below).
+- **Working mode:** flexible, decided 21.12.2026 for the second build (see below). The first build in December 2026 used a faster "command center" mode because of the portfolio deadline.
 
 ## Things to Get Right Early
 
@@ -63,26 +63,27 @@ A dungeon-crawler study game built from the summaries:
 
 ## Milestones
 
-1. Hand-write a small JSON question bank (5 to 10 questions, one Lernziel).
-2. Simple fight scene in Godot: timed questions, damage, HP, answer screen.
-3. Save progress locally and add session-based scheduling.
-4. Full boss fight for one week.
-5. Dungeon floor: random room grid, walking, book, room enemies and saving a run.
-6. Items, credits, special rooms and records.
-7. Skill tree.
-8. Extend the summary skill to generate the JSON automatically.
+The first build (December 2026) delivered milestones 1 to 4 of the original plan. The second build starts again with this order, which moves real content forward:
+
+1. Content: bank format according to the requirements (5.2), content objects, validation, config, fonts and input actions.
+2. Fight: fight setup, fight screen as an overlay, answer screen with card and why-wrong, interim main menu.
+3. Progress and spaced repetition: saving, sessions, review against a training dummy.
+4. Boss fight for one week and the result screen.
+5. Real content: extend the summary skill to generate the JSON automatically.
+6. Dungeon floor: random room grid, walking, book, room enemies and saving a run.
+7. Items, credits, special rooms and records.
+8. Skill tree.
 9. Polish: feedback effects, themed bosses, final pixel art.
 
 Each milestone should be usable for studying on its own.
 
-## How I Want Claude to Help
+## How I Want Claude to Help (second build)
 
-- Explain concepts instead of writing code for me.
-- Give hints when I am stuck, not full solutions, unless I ask.
-- Review code I wrote myself and point out problems or cleaner approaches.
-- If code is needed to explain something, show a small standalone example, not code for my project.
-- Exception: generating question content through the summary skill is fine, since that is content, not code.
+- I try things first myself.
+- I ask Claude what to tackle next, and ask questions when something is unclear.
+- When something is already understood or tedious, I ask Claude to do it. Claude then briefly explains why it is done that way.
+- Claude explains its reasoning and points out problems, but does not take over unasked.
 
 ## Suggested Project Instructions
 
-> I'm building Benten's Labyrinth, a learning game, myself (see the project files). Act as a mentor: explain, ask questions, give hints and review my code. Don't write code for my project unless I explicitly ask. If an example helps, keep it small and standalone. Keep answers short and concrete.
+> I'm building Benten's Labyrinth, a learning game (see the project files). I try things myself first and ask when I'm stuck or want the next step. Explain, ask questions and point out problems. When I ask you to do something, do it and briefly explain why it's done that way. Don't take over unasked. Keep answers short and concrete.
