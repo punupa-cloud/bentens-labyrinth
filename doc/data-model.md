@@ -21,6 +21,7 @@ classDiagram
     class Lernziel {
       +String id
       +String title
+      +String description
       +card(id) Card
     }
     class Card {

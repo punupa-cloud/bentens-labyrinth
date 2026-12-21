@@ -2,15 +2,33 @@
 	"schema_version": 1,
 	"subject": "DMATH",
 	"week": 1,
-	"source": "Handgeschriebene Testbank",
 	"lernziele": [
 		{
 			"id": "DMATH-W1-LZ1",
 			"title": "Aussagen und Junktoren",
+			"description": "Du kannst Aussagen erkennen, Junktoren auswerten und äquivalente Formeln umformen.",
 			"cards": [
-				{ "text": "Eine Aussage ist ein Satz, der entweder wahr oder falsch ist. Fragen und Befehle sind keine Aussagen.", "page": 3 },
-				{ "text": "Die Implikation A → B ist nur dann falsch, wenn A wahr und B falsch ist.", "page": 5 },
-				{ "text": "Zwei Formeln sind äquivalent, wenn sie bei jeder Belegung denselben Wahrheitswert haben. De Morgan: ¬(A ∧ B) ≡ ¬A ∨ ¬B.", "page": 7 }
+				{
+					"id": "DMATH-W1-LZ1-C1",
+					"title": "Definition einer Aussage",
+					"text": "Eine Aussage ist ein Satz, der entweder wahr oder falsch ist. Fragen und Befehle sind keine Aussagen.",
+					"source": "DMATH-CODE-Serie01-final.pdf",
+					"page": 3
+				},
+				{
+					"id": "DMATH-W1-LZ1-C2",
+					"title": "Implikation",
+					"text": "Die Implikation A → B ist nur dann falsch, wenn A wahr und B falsch ist.",
+					"source": "DMATH-CODE-Serie01-final.pdf",
+					"page": 5
+				},
+				{
+					"id": "DMATH-W1-LZ1-C3",
+					"title": "Äquivalenz und De Morgan",
+					"text": "Zwei Formeln sind äquivalent, wenn sie bei jeder Belegung denselben Wahrheitswert haben. De Morgan: ¬(A ∧ B) ≡ ¬A ∨ ¬B.",
+					"source": "DMATH-CODE-Serie01-final.pdf",
+					"page": 7
+				}
 			],
 			"questions": [
 				{
@@ -21,7 +39,7 @@
 					"question": "«Schliess die Tür!» ist eine Aussage.",
 					"answer": false,
 					"explanation": "Ein Befehl ist weder wahr noch falsch, also keine Aussage.",
-					"page": 3
+					"card": "DMATH-W1-LZ1-C1"
 				},
 				{
 					"id": "DMATH-W1-LZ1-Q2",
@@ -30,9 +48,15 @@
 					"difficulty": 1,
 					"question": "Wann ist A → B falsch?",
 					"answer": "A wahr, B falsch",
-					"distractors": ["A falsch, B wahr", "A und B falsch", "A und B wahr"],
+					"distractors": [
+						{ "text": "A falsch, B wahr", "why_wrong": "Die Implikation A falsch b wahr ist wahr" },
+						{ "text": "A und B falsch", "why_wrong": "Die Implikation A und B falsch ist wahr" },
+						{ "text": "A und B wahr", "why_wrong": "Die Implikation A und B wahr ist wahr" },
+						{ "text": "A → B ist eine Tautologie", "why_wrong": "A → B ist keine Tautologie" },
+						{ "text": "A → B ist eine Kontradiktion", "why_wrong": "A → B ist keine Kontradiktion" }
+					],
 					"explanation": "Eine Implikation ist nur falsch, wenn aus etwas Wahrem etwas Falsches folgen soll.",
-					"page": 5
+					"card": "DMATH-W1-LZ1-C2"
 				},
 				{
 					"id": "DMATH-W1-LZ1-Q3",
@@ -41,9 +65,15 @@
 					"difficulty": 2,
 					"question": "Welche Formel ist äquivalent zu ¬(A ∧ B)?",
 					"answer": "¬A ∨ ¬B",
-					"distractors": ["¬A ∧ ¬B", "A ∨ B", "¬A ∧ B"],
+					"distractors": [
+						{ "text": "¬A ∧ ¬B", "why_wrong": "Negiert A und B, vergisst aber, ∧ zu ∨ zu drehen. Das ist ¬(A ∨ B)." },
+						{ "text": "A ∨ B", "why_wrong": "Dreht ∧ zu ∨, vergisst aber, A und B zu negieren." },
+						{ "text": "¬A ∧ B", "why_wrong": "Negiert nur A und lässt den Junktor unverändert." },
+						{ "text": "¬A ∨ B", "why_wrong": "Dreht den Junktor richtig, negiert aber nur A statt beide." },
+						{ "text": "A ∧ B", "why_wrong": "Lässt die Negation weg. Das ist genau das Gegenteil von ¬(A ∧ B)." }
+					],
 					"explanation": "De Morgan: Die Negation einer Konjunktion ist die Disjunktion der Negationen.",
-					"page": 7
+					"card": "DMATH-W1-LZ1-C3"
 				},
 				{
 					"id": "DMATH-W1-LZ1-Q4",
@@ -53,7 +83,7 @@
 					"question": "Ist A falsch, dann ist A → B immer wahr.",
 					"answer": true,
 					"explanation": "Aus einer falschen Voraussetzung folgt alles. Die Implikation ist dann wahr.",
-					"page": 5
+					"card": "DMATH-W1-LZ1-C2"
 				},
 				{
 					"id": "DMATH-W1-LZ1-Q5",
@@ -62,9 +92,15 @@
 					"difficulty": 1,
 					"question": "Wie viele Zeilen hat die Wahrheitstabelle einer Formel mit 3 Variablen?",
 					"answer": "8",
-					"distractors": ["6", "9", "3"],
+					"distractors": [
+						{ "text": "6", "why_wrong": "Rechnet 2 · 3 statt 2 · 2 · 2. Jede neue Variable verdoppelt die Zeilen." },
+						{ "text": "9", "why_wrong": "Rechnet 3² statt 2³. Die Basis ist die Anzahl Wahrheitswerte (2), der Exponent die Anzahl Variablen." },
+						{ "text": "3", "why_wrong": "Zählt eine Zeile pro Variable. Die Tabelle braucht aber eine Zeile pro Kombination von Belegungen." },
+						{ "text": "4", "why_wrong": "Das sind die Zeilen für 2 Variablen (2²). Die dritte Variable verdoppelt sie auf 8." },
+						{ "text": "16", "why_wrong": "Das sind die Zeilen für 4 Variablen (2⁴)." }
+					],
 					"explanation": "Jede Variable ist wahr oder falsch: 2 · 2 · 2 = 8 Belegungen.",
-					"page": 5
+					"card": "DMATH-W1-LZ1-C2"
 				},
 				{
 					"id": "DMATH-W1-LZ1-Q6",
@@ -74,7 +110,7 @@
 					"question": "A ∨ ¬A ist eine Tautologie.",
 					"answer": true,
 					"explanation": "A ist entweder wahr oder falsch, die Disjunktion ist also immer wahr.",
-					"page": 7
+					"card": "DMATH-W1-LZ1-C3"
 				},
 				{
 					"id": "DMATH-W1-LZ1-Q7",
@@ -83,9 +119,15 @@
 					"difficulty": 1,
 					"question": "Wie heisst der Junktor ↔?",
 					"answer": "Äquivalenz",
-					"distractors": ["Implikation", "Disjunktion", "Konjunktion"],
+					"distractors": [
+						{ "text": "Implikation", "why_wrong": "Die Implikation ist A → B mit einem Pfeil in eine Richtung. ↔ gilt in beide Richtungen." },
+						{ "text": "Disjunktion", "why_wrong": "Die Disjunktion ist A ∨ B (oder)." },
+						{ "text": "Konjunktion", "why_wrong": "Die Konjunktion ist A ∧ B (und)." },
+						{ "text": "Negation", "why_wrong": "Die Negation ¬A hat nur einen Operanden, ↔ verbindet zwei." },
+						{ "text": "Antivalenz", "why_wrong": "Die Antivalenz (XOR) ist wahr, wenn A und B verschiedene Werte haben, also genau das Gegenteil von ↔." }
+					],
 					"explanation": "A ↔ B ist wahr, wenn A und B denselben Wahrheitswert haben.",
-					"page": 7
+					"card": "DMATH-W1-LZ1-C3"
 				}
 			]
 		}

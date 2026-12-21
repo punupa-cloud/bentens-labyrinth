@@ -178,6 +178,7 @@ A **run** is one attempt at a floor, from entering it until the boss is defeated
 | DUN-11 | On replays, room enemies and the boss shall appear as veteran variants (own label and look), because the stricter replay fail ratio (FIGHT-14) makes them deal more damage. The name "veteran" is a placeholder, distinct from the elite room. | C |
 | DUN-12 | Between closing the book and the fight there is no way to walk away: the fight starts right after the enemy appears. After the fight the player is back in the room. | S |
 | DUN-13 | In a room whose enemy is already defeated, the book shall not open automatically but can be reopened with a key. | S |
+| DUN-14 | When the book opens, it shall first show the Lernziel's title and description on one open book, before the first card. | S |
 
 ### 3.4a Movement and Controls (MOVE)
 
@@ -371,6 +372,7 @@ Design rule: items make mistakes cheaper, but never let the player win without k
 | GEN-04 | Generated multiple choice questions shall have 5 to 6 plausible distractors (e.g. common misconceptions, related terms, typical mistakes), each with a `why_wrong` explanation. | S |
 | GEN-05 | Generated fill-in-the-blank questions shall follow these rules: the blank is one key term of at most 3 words, only one answer fits in context, synonyms and German/English variants are listed in `answers`, units are stated in the question, and `exact` is set where one character changes the meaning (e.g. DFS vs BFS). | S |
 | GEN-06 | The summary skill shall generate the cards of each Lernziel following CARD-01 to CARD-05, draw an ASCII diagram where a figure helps understanding, and link every question to the card it is based on. | S |
+| GEN-07 | The summary skill shall write each Lernziel's full sentence from the summary as its `description`. | S |
 
 ---
 
@@ -408,7 +410,7 @@ Derived, not stored: whether a Lernziel is mastered (TREE-03), whether a room is
 
 ### 5.2 Question Bank Format
 
-One file per subject and week. Every card has `id`, `title`, `text`, `source` (the document file name) and `page`. The fields shared by all question types are `id`, `type`, `time_limit`, `difficulty`, `question`, `explanation` and `card` (the ID of the card the question is based on; source and page come from the card). The type-specific fields are shown in the examples.
+One file per subject and week. Every Lernziel has `id`, `title` and `description` (the full Lernziel sentence from the summary). Every card has `id`, `title`, `text`, `source` (the document file name) and `page`. The fields shared by all question types are `id`, `type`, `time_limit`, `difficulty`, `question`, `explanation` and `card` (the ID of the card the question is based on; source and page come from the card). The type-specific fields are shown in the examples.
 
 ```json
 {
@@ -419,6 +421,7 @@ One file per subject and week. Every card has `id`, `title`, `text`, `source` (t
     {
       "id": "DMATH-W5-LZ1",
       "title": "Short title of the Lernziel",
+      "description": "Du kannst die Anzahl Kanten eines vollständigen Graphen berechnen.",
       "cards": [
         {
           "id": "DMATH-W5-LZ1-C1",
