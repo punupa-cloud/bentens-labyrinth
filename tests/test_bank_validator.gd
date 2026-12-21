@@ -16,6 +16,12 @@ func _has_error(errors: Array[String], part: String) -> bool:
 			return true
 	return false
 
+func _lernziel() -> Dictionary:
+	return bank["lernziele"][0]
+
+func _card(index: int) -> Dictionary:
+	return _lernziel()["cards"][index]
+
 func test_fixture_is_valid():
 	var errors := BankValidator.validate(bank)
 	assert_true(errors.is_empty(), str(errors))
@@ -46,3 +52,31 @@ func test_duplicate_id():
 func test_wrong_id_prefix():
 	_question(0)["id"] = "CODE-W1-LZ1-Q1"
 	assert_true(_has_error(BankValidator.validate(bank), "should start with"))
+
+func test_missing_description():
+	_lernziel().erase("description")
+	assert_true(_has_error(BankValidator.validate(bank),"'description'"))
+
+func test_no_cards():
+	_lernziel()["cards"] = []
+	assert_true(_has_error(BankValidator.validate(bank), "has no cards"))
+
+func test_card_missing_field():
+	_card(0).erase("source")
+	assert_true(_has_error(BankValidator.validate(bank), "'source'"))
+
+func test_wrong_card_id_prefix():
+	_card(0)["id"] = "DMATH-W1-LZ1-Q9"
+	assert_true(_has_error(BankValidator.validate(bank), "'DMATH-W1-LZ1-C'"))
+
+func test_question_missing_card():
+	_question(0).erase("card")
+	assert_true(_has_error(BankValidator.validate(bank), "'card'"))
+
+func test_question_unknown_card():
+	_question(0)["card"] = "DMATH-W1-LZ1-C9"
+	assert_true(_has_error(BankValidator.validate(bank), "unknown card"))
+
+func test_distractor_without_why_wrong():
+	_question(1)["distractors"][0] = "just text"
+	assert_true(_has_error(BankValidator.validate(bank), "why_wrong"))

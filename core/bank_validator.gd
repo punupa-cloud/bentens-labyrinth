@@ -8,11 +8,14 @@ const BANK_FIELDS := {
 	"schema_version": NUMBER, "subject": TYPE_STRING, "week": NUMBER, "lernziele": TYPE_ARRAY,
 }
 const LERNZIEL_FIELDS := {
-	"id": TYPE_STRING, "title": TYPE_STRING, "cards": TYPE_ARRAY, "questions": TYPE_ARRAY,
+	"id": TYPE_STRING, "title": TYPE_STRING, "description": TYPE_STRING, "cards": TYPE_ARRAY, "questions": TYPE_ARRAY,
+}
+const CARD_FIELDS := {
+	"id": TYPE_STRING, "title": TYPE_STRING, "text": TYPE_STRING, "source": TYPE_STRING, "page": NUMBER,
 }
 const QUESTION_FIELDS := {
 	"id": TYPE_STRING, "type": TYPE_STRING, "time_limit": NUMBER, "difficulty": NUMBER,
-	"question": TYPE_STRING, "explanation": TYPE_STRING, "page": NUMBER,
+	"question": TYPE_STRING, "explanation": TYPE_STRING, "card": TYPE_STRING,
 }
 
 static func validate(bank: Variant) -> Array[String]:
@@ -40,18 +43,34 @@ static func validate(bank: Variant) -> Array[String]:
 		if not _has_fields(lz, LERNZIEL_FIELDS, where, errors):
 			continue
 		_check_id(lz["id"], prefix, where, seen_ids, errors)
+		var card_ids := _validate_cards(lz, where, seen_ids, errors)
 		if lz["questions"].is_empty():
 			errors.append("%s: has no questions" % where)
 		for j in lz["questions"].size():
 			var question_where := "%s.questions[%d]" % [where, j]
-			_validate_question(lz["questions"][j], lz["id"] + "-Q", question_where, seen_ids, errors)
+			_validate_question(lz["questions"][j], lz["id"] + "-Q", card_ids, question_where, seen_ids, errors)
 	return errors
 
+static func _validate_cards(lz: Dictionary, where: String, seen_ids: Dictionary, errors: Array[String]) -> Dictionary:
+	var card_ids := {}
+	if lz["cards"].is_empty():
+		errors.append("%s: has no cards" % where)
+	for k in lz["cards"].size():
+		var card: Variant = lz["cards"][k]
+		var card_where := "%s.cards[%d]" % [where, k]
+		if not _has_fields(card, CARD_FIELDS, card_where, errors):
+			continue
+		_check_id(card["id"], lz["id"] + "-C", card_where, seen_ids, errors)
+		card_ids[card["id"]] = true
+	return card_ids
+
 # Check question if empty, valid type, valid answer, question type specific
-static func _validate_question(q: Variant, prefix: String, where: String, seen_ids: Dictionary, errors: Array[String]) -> void:
+static func _validate_question(q: Variant, prefix: String,card_ids: Dictionary, where: String, seen_ids: Dictionary, errors: Array[String]) -> void:
 	if not _has_fields(q, QUESTION_FIELDS, where, errors):
 		return
 	_check_id(q["id"], prefix, where, seen_ids, errors)
+	if not card_ids.has(q["card"]):
+		errors.append("%s: unknown card '%s'" % [where, q["card"]])	
 	if not QuestionFactory.supports(q["type"]):
 		errors.append("%s: unknown type '%s'" % [where, q["type"]])
 		return
@@ -65,7 +84,11 @@ static func _validate_question(q: Variant, prefix: String, where: String, seen_i
 			var distractors: Variant = q.get("distractors")
 			if typeof(distractors) != TYPE_ARRAY or distractors.size() < 3:
 				errors.append("%s: multiple_choice needs at least 3 distractors" % where)
-
+			else:
+				for d in distractors.size():
+					var item: Variant = distractors[d]
+					if typeof(item) != TYPE_DICTIONARY or typeof(item.get("text")) != TYPE_STRING or typeof(item.get("why_wrong")) != TYPE_STRING:
+						errors.append("%s: distractor %d needs 'text' and 'why_wrong'" % [where, d])
 # Check Prefix and unique ID
 static func _check_id(id: String, prefix: String, where: String, seen_ids: Dictionary, errors: Array[String]) -> void:
 	if not id.begins_with(prefix):
