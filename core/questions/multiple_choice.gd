@@ -3,11 +3,17 @@ extends Question
 
 var answer: String
 var distractors: Array[String] = []
+var _why_wrong: Dictionary = {}
 
 func _init(data: Dictionary) -> void:
 	super(data)
 	answer = data["answer"]
-	distractors.assign(data["distractors"])
+	for item in data["distractors"]:
+		distractors.append(item["text"])
+		_why_wrong[item["text"]] = item["why_wrong"]
+
+func why_wrong(option: String) -> String:
+	return _why_wrong.get(option, "")
 
 func check(given: Variant) -> bool:
 	return typeof(given) == TYPE_STRING and given == answer

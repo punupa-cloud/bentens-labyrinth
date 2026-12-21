@@ -2,12 +2,16 @@ extends GutTest
 
 const TF_DATA := {
 	"id": "T-Q1", "type": "true_false", "time_limit": 5, "difficulty": 1,
-	"question": "?", "answer": true, "explanation": "", "page": 1,
+	"question": "?", "answer": true, "explanation": "", "card": "T-C1",
 }
 const MC_DATA := {
 	"id": "T-Q2", "type": "multiple_choice", "time_limit": 10, "difficulty": 1,
-	"question": "?", "answer": "a", "distractors": ["b", "c", "d"],
-	"explanation": "", "page": 1,
+	"question": "?", "answer": "a", 	"distractors": [
+		{ "text": "b", "why_wrong": "" },
+		{ "text": "c", "why_wrong": "" },
+		{ "text": "d", "why_wrong": "" },
+	],
+	"explanation": "", "card": "T-C1",
 }
 
 func test_creates_true_false():

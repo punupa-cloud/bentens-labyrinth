@@ -146,16 +146,11 @@ func _show_answer() -> void:
 	elif q is MultipleChoice:
 		correct = (q as MultipleChoice).answer
 	var text := "Richtig wäre: %s\n%s" % [correct, q.explanation]
-	var card := _card_for(q)
-	if not card.is_empty():
-		text += "\n\n%s (S. %d)" % [card["text"], int(card["page"])]
+	if q.card != null:
+		text += "\n\n%s (%s, S. %d)" % [q.card.text, q.card.source, q.card.page]
 	_show_message(text, "Weiter")
 
-func _card_for(q: Question) -> Dictionary:
-	for card in ContentDB.lernziel(ContentDB.lernziel_of(q.id)).get("cards", []):
-		if int(card["page"]) == q.page:
-			return card
-	return {}
+
 
 func _show_message(text: String, button_text: String) -> void:
 	question_panel.hide()

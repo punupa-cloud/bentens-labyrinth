@@ -6,7 +6,7 @@ var time_limit: int
 var difficulty: int
 var text: String
 var explanation: String
-var page: int
+var card: Card
 
 func _init(data: Dictionary) -> void:
 	id = data["id"]
@@ -14,7 +14,6 @@ func _init(data: Dictionary) -> void:
 	difficulty = int(data["difficulty"])
 	text = data["question"]
 	explanation = data["explanation"]
-	page = int(data["page"])
 
 func check(_given: Variant) -> bool:
 	push_error("%s: check() must be overridden by the question type" % id)
