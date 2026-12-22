@@ -7,6 +7,7 @@ var difficulty: int
 var text: String
 var explanation: String
 var card: Card
+var lernziel_id: String
 
 func _init(data: Dictionary) -> void:
 	id = data["id"]
