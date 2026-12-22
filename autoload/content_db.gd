@@ -6,7 +6,6 @@ var _weeks: Dictionary = {}
 var _lernziele: Dictionary = {}
 var _questions: Dictionary = {}
 var _errors: Array[String] = []
-var _question_lernziel: Dictionary = {}
 
 func _ready() -> void:
 	var dir: String = Config.get_value("content_dir", "user://content")
@@ -21,7 +20,6 @@ func load_dir(dir: String) -> void:
 	_lernziele.clear()
 	_questions.clear()
 	_errors.clear()
-	_question_lernziel.clear()
 	for path in _find_json_files(dir):
 		_load_file(path)
 
@@ -56,12 +54,12 @@ func _load_file(path: String) -> void:
 		return
 	if not _weeks.has(subject):
 		_weeks[subject] = {}
-	_weeks[subject][week] = bank
-	for lz in bank["lernziele"]:
-		_lernziele[lz["id"]] = lz
-		for q in lz["questions"]:
-			_questions[q["id"]] = QuestionFactory.from_json(q)
-			_question_lernziel[q["id"]] = lz["id"]
+	var loaded := Week.new(bank)
+	_weeks[subject][week] = loaded
+	for lz in loaded.lernziele:
+		_lernziele[lz.id] = lz
+	for q in loaded.questions():
+		_questions[q.id] = q
 
 func subjects() -> Array:
 	var list := _weeks.keys()
@@ -73,23 +71,14 @@ func weeks(subject: String) -> Array:
 	list.sort()
 	return list
 
-func week(subject: String, number: int) -> Dictionary:
-	return _weeks.get(subject, {}).get(number, {})
+func week(subject: String, number: int) -> Week:
+	return _weeks.get(subject, {}).get(number)
 
-func lernziel(id: String) -> Dictionary:
-	return _lernziele.get(id, {})
+func lernziel(id: String) -> Lernziel:
+	return _lernziele.get(id)
 
 func question(id: String) -> Question:
 	return _questions.get(id)
-
-func lernziel_of(question_id: String) -> String:
-	return _question_lernziel.get(question_id, "")
-
-func questions_for(lernziel_id: String) -> Array[Question]:
-	var result: Array[Question] = []
-	for q in lernziel(lernziel_id).get("questions", []):
-		result.append(_questions[q["id"]])
-	return result
 
 func load_errors() -> Array[String]:
 	return _errors

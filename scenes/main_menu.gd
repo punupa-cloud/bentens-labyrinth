@@ -40,11 +40,11 @@ func _show_lernziele(subject: String) -> void:
 		review_button.pressed.connect(GameFlow.start_review.bind(subject))
 		lernziele_box.add_child(review_button)
 	for week_number in ContentDB.weeks(subject):
-		for lz in ContentDB.week(subject, week_number)["lernziele"]:
+		for lz in ContentDB.week(subject, week_number).lernziele:
 			var button := Button.new()
-			button.text = "W%d  %s  (%d Fragen)" % [week_number, lz["title"], lz["questions"].size()]
+			button.text = "W%d  %s  (%d Fragen)" % [week_number, lz.title, lz.questions.size()]
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			button.pressed.connect(GameFlow.start_fight.bind(subject, lz["id"]))
+			button.pressed.connect(GameFlow.start_fight.bind(subject, lz.id))
 			lernziele_box.add_child(button)
 		var boss_button := Button.new()
 		boss_button.text = "W%d  Wächter der Woche%s" % [week_number, "  (besiegt)" if GameFlow.floor_cleared(subject, week_number) else ""]

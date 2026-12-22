@@ -57,11 +57,11 @@ func _start_fight() -> void:
 		intro = "Der Wächter von Woche %d erscheint!" % GameFlow.boss_week
 	else:
 		var lernziel := ContentDB.lernziel(GameFlow.lernziel_id)
-		if lernziel.is_empty():
+		if lernziel == null:
 			_show_message("Kein Lernziel gewählt.", "Zum Menü")
 			return
-		questions = ContentDB.questions_for(lernziel["id"])
-		intro = "Ein %s erscheint!\n%s" % [ENEMY_NAME, lernziel["title"]]
+		questions = lernziel.questions.duplicate()
+		intro = "Ein %s erscheint!\n%s" % [ENEMY_NAME, lernziel.title]
 	questions.shuffle()
 	var max_hp := int(Config.get_value("player_max_hp", 100))
 	var cost := 0

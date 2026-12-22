@@ -43,10 +43,9 @@ func to_main_menu() -> void:
 func due_questions(subject_code: String, session_number: int) -> Array[Question]:
 	var result: Array[Question] = []
 	for week_number in ContentDB.weeks(subject_code):
-		for lz in ContentDB.week(subject_code, week_number)["lernziele"]:
-			for q in ContentDB.questions_for(lz["id"]):
-				if Scheduler.is_due(ProgressStore.question_progress(q.id), session_number):
-					result.append(q)
+		for q in ContentDB.week(subject_code, week_number).questions():
+			if Scheduler.is_due(ProgressStore.question_progress(q.id), session_number):
+				result.append(q)
 	return result
 
 func due_count(subject_code: String) -> int:
@@ -68,8 +67,8 @@ func start_boss(subject_code: String, week: int) -> void:
 
 func boss_questions() -> Array[Question]:
 	var groups := []
-	for lz in ContentDB.week(subject, boss_week)["lernziele"]:
-		groups.append(ContentDB.questions_for(lz["id"]))
+	for lz in ContentDB.week(subject, boss_week).lernziele:
+		groups.append(lz.questions)
 	return BossSampler.sample(groups, int(Config.get_value("boss_max_questions", 20)))
 
 func floor_cleared(subject_code: String, week: int) -> bool:
