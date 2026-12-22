@@ -1,5 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://c6lfdtexhq5wh"]
 
+[ext_resource type="FontFile" uid="uid://bbun4buxl8ur8" path="res://ui/fonts/departure_mono.ttf" id="1_g1fjd"]
+
 [resource]
 resource_name = "main_theme"
-default_font_size = 8
+default_font = ExtResource("1_g1fjd")
+default_font_size = 11
