@@ -67,7 +67,8 @@ func _start_fight() -> void:
 	var cost := 0
 	if not GameFlow.review:
 		cost = DamageCalculator.failure_cost(max_hp, questions.size(), GameFlow.fail_ratio())
-	fight = Fight.new(questions, max_hp, cost)
+	var requeue := int(Config.get_value("requeue_distance", 3))
+	fight = Fight.new(questions, max_hp, cost, requeue)
 	_update_hud()
 	_show_message(intro, "Los!")
 
@@ -128,7 +129,7 @@ func _show_question() -> void:
 		_add_option("Wahr", true)
 		_add_option("Falsch", false)
 	elif q is MultipleChoice:
-		for option in (q as MultipleChoice).draw_options():
+		for option in (q as MultipleChoice).draw_options(int(Config.get_value("distractors_shown", 3))):
 			_add_option(option, option)
 
 func _add_option(label: String, value: Variant) -> void:

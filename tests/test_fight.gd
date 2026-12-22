@@ -80,3 +80,10 @@ func test_first_results_keep_first_outcome():
 	fight.submit(true)
 	assert_eq(fight.first_results["T-Q1"], "S")
 	assert_eq(fight.first_results["T-Q2"], "C")
+
+func test_requeue_distance_can_be_changed():
+	var fight := Fight.new(_questions(5), 100, 10, 1)
+	fight.submit(false)
+	fight.continue_after_answer()
+	fight.submit(true)
+	assert_eq(fight.current.id, "T-Q1")

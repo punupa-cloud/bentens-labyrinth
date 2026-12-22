@@ -14,3 +14,7 @@ func test_reads_time_limit():
 
 func test_missing_key_returns_default():
 	assert_eq(config.get_value("does_not_exist", 42), 42)
+
+func test_fight_keys_exist():
+	assert_eq(int(config.get_value("requeue_distance", -1)), 3)
+	assert_eq(int(config.get_value("distractors_shown", -1)), 3)

@@ -3,24 +3,25 @@ extends RefCounted
 
 enum State { AWAITING_ANSWER, ANSWER_SCREEN, WON, LOST }
 
-const REQUEUE_DISTANCE := 3
 
 var state: State
 var hero_hp: int
 var enemy_hp: int
 var enemy_max_hp: int
 var failure_cost: int
+var requeue_distance: int
 var current: Question
 var first_results: Dictionary = {}
 
 var _queue: Array[Question] = []
 
-func _init(questions: Array[Question], start_hp: int, cost: int) -> void:
+func _init(questions: Array[Question], start_hp: int, cost: int, requeue := 3) -> void:
 	_queue.assign(questions)
 	enemy_max_hp = questions.size()
 	enemy_hp = enemy_max_hp
 	hero_hp = start_hp
 	failure_cost = cost
+	requeue_distance = requeue
 	if _queue.is_empty():
 		state = State.WON
 	else:
@@ -57,7 +58,7 @@ func continue_after_answer() -> void:
 
 func _fail() -> void:
 	hero_hp = maxi(hero_hp - failure_cost, 0)
-	_queue.insert(mini(REQUEUE_DISTANCE, _queue.size()), current)
+	_queue.insert(mini(requeue_distance, _queue.size()), current)
 	state = State.LOST if hero_hp == 0 else State.ANSWER_SCREEN
 
 func _next_question() -> void:
