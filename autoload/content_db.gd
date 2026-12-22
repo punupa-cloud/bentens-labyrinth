@@ -6,13 +6,14 @@ var _weeks: Dictionary = {}
 var _lernziele: Dictionary = {}
 var _questions: Dictionary = {}
 var _errors: Array[String] = []
+var _warnings: Array[String] = []
 
 func _ready() -> void:
 	var dir: String = Config.get_value("content_dir", "user://content")
 	DirAccess.make_dir_recursive_absolute(dir) #Creates dir if its missing
 	load_dir(dir) 
-	for error in _errors:
-		push_warning("ContentDB: " + error)
+	for message in _errors + _warnings:
+		push_warning("ContentDB: " + message)
 	print("ContentDB: %d subjects, %d questions loaded" % [_weeks.size(), _questions.size()])
 
 func load_dir(dir: String) -> void:
@@ -20,6 +21,7 @@ func load_dir(dir: String) -> void:
 	_lernziele.clear()
 	_questions.clear()
 	_errors.clear()
+	_warnings.clear()
 	for path in _find_json_files(dir):
 		_load_file(path)
 
@@ -54,6 +56,10 @@ func _load_file(path: String) -> void:
 		return
 	if not _weeks.has(subject):
 		_weeks[subject] = {}
+	var max_width := int(Config.get_value("diagram_max_width", 48))
+	var max_lines := int(Config.get_value("diagram_max_lines", 12))
+	for warning in BankValidator.warnings(bank, max_width, max_lines):
+		_warnings.append("%s: %s" % [file_name, warning])
 	var loaded := Week.new(bank)
 	_weeks[subject][week] = loaded
 	for lz in loaded.lernziele:
@@ -82,3 +88,6 @@ func question(id: String) -> Question:
 
 func load_errors() -> Array[String]:
 	return _errors
+
+func load_warnings() -> Array[String]:
+	return _warnings

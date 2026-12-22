@@ -80,3 +80,23 @@ func test_question_unknown_card():
 func test_distractor_without_why_wrong():
 	_question(1)["distractors"][0] = "just text"
 	assert_true(_has_error(BankValidator.validate(bank), "why_wrong"))
+
+func _set_code_block(width: int, lines: int) -> void:
+	var line := "x".repeat(width) + "\n"
+	_card(0)["text"] = "Text\n```\n" + line.repeat(lines) + "```\n" + "y".repeat(100)
+
+func test_code_block_at_limit_is_fine():
+	_set_code_block(48, 12)
+	assert_eq(BankValidator.warnings(bank, 48, 12).size(), 0)
+
+func test_code_block_too_wide():
+	_set_code_block(49, 1)
+	assert_true(_has_error(BankValidator.warnings(bank, 48, 12), "49 characters"))
+
+func test_code_block_too_tall():
+	_set_code_block(10, 13)
+	assert_true(_has_error(BankValidator.warnings(bank, 48, 12), "13 lines"))
+
+func test_big_code_block_is_still_valid():
+	_set_code_block(60, 20)
+	assert_eq(BankValidator.validate(bank).size(), 0)

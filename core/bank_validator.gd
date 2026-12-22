@@ -51,6 +51,27 @@ static func validate(bank: Variant) -> Array[String]:
 			_validate_question(lz["questions"][j], lz["id"] + "-Q", card_ids, question_where, seen_ids, errors)
 	return errors
 
+static func warnings(bank: Dictionary, max_width: int, max_lines: int) -> Array[String]:
+	var result: Array[String] = []
+	for lz in bank["lernziele"]:
+		for card in lz["cards"]:
+			_check_code_blocks(card, max_width, max_lines, result)
+	return result
+
+static func _check_code_blocks(card: Dictionary, max_width: int, max_lines: int, result: Array[String]) -> void:
+	var in_block := false
+	var line_count := 0
+	for line: String in card["text"].split("\n"):
+		if line.strip_edges().begins_with("```"):
+			if in_block and line_count > max_lines:
+				result.append("%s: code block has %d lines (max %d)" % [card["id"], line_count, max_lines])
+			in_block = not in_block
+			line_count = 0
+		elif in_block:
+			line_count += 1
+			if line.length() > max_width:
+				result.append("%s: code block line %d is %d characters wide (max %d)" % [card["id"], line_count, line.length(), max_width])
+
 static func _validate_cards(lz: Dictionary, where: String, seen_ids: Dictionary, errors: Array[String]) -> Dictionary:
 	var card_ids := {}
 	if lz["cards"].is_empty():

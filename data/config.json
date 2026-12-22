@@ -5,6 +5,8 @@
 	"fail_ratio_first_clear": 0.3,
 	"fail_ratio_replay": 0.2,
 	"boss_max_questions": 20,
+	"diagram_max_width": 48,
+	"diagram_max_lines": 12,	
 	"time_limits": {
 		"true_false": 5,
 		"multiple_choice": 10,
