@@ -145,7 +145,7 @@ Each room content type (shop, altar, trap, and so on) has its own small scene in
 - The script finds nodes through **`%` unique names**.
 - **Placeholders** in the editor show the real size of dynamic parts. The script removes them before adding the real ones.
 - **One shared theme** (`ui/main_theme.tres`, set in the project settings as the custom theme) applies to every screen.
-- **Input** goes through actions in the Input Map (`answer_1` to `answer_4`, `confirm`, `skip`, `item_1` to `item_3`, movement), never through fixed keys in a script.
+- **Input** goes through actions in the Input Map (`answer_1` to `answer_4`, `confirm`, movement), never through fixed keys in a script.
 
 Details and pitfalls are in `conventions.md`.
 

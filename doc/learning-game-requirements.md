@@ -187,7 +187,7 @@ A **run** is one attempt at a floor, from entering it until the boss is defeated
 | MOVE-01 | The player shall walk freely inside rooms and corridors with the arrow keys. Walls block movement; doors and corridors lead into connected rooms. | S |
 | MOVE-02 | The camera shall keep the current room in view and move to the next room when the player walks into it. Kagari has walking animations for every direction. | S |
 | MOVE-03 | The door of the sealed boss room (DUN-07) shall block the player with visible feedback. | S |
-| MOVE-04 | All fight actions shall be possible with the keyboard: number keys for answer options, Enter to confirm, one key to skip and one key per item slot. All controls, including movement, shall be defined as actions in the Godot Input Map from milestone 1 on, never as fixed keys in scripts. | S |
+| MOVE-04 | Everything in a fight shall be possible with the mouse. Keyboard shortcuts depend on the question type: 1 to 4 pick an answer for true/false and multiple choice, typed answers are sent with Enter, and Enter also continues from the answer screen. Skip and items are used with the mouse. All controls, including movement, shall be defined as actions in the Godot Input Map from milestone 1 on, never as fixed keys in scripts. | S |
 
 ### 3.4b Maze (MAZE)
 

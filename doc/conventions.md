@@ -17,7 +17,7 @@ Practical rules for building the game, collected from the first build (December 
 - **Containers start at 40×40** when created. Set the size to (0, 0) so they shrink to their content.
 - **One shared theme:** `ui/main_theme.tres`, set in the project settings as the custom theme. Never set a theme on a single node unless it really needs to differ.
 - **Reusable parts are their own scenes** (`QuestionPanel`, `CardView`) and report to their parent with signals.
-- **Input through actions** in the Input Map (`answer_1` to `answer_4`, `confirm`, `skip`, `item_1` to `item_3`, movement). Never check fixed keys in a script.
+- **Input through actions** in the Input Map (`answer_1` to `answer_4`, `confirm`, movement). Never check fixed keys in a script.
 - **Test a single screen with F6**, the whole game with F5.
 
 ## Communication
