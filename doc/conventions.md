@@ -47,5 +47,5 @@ Practical rules for building the game, collected from the first build (December 
 ## Git
 
 - One commit per finished step, with a message that says what changed.
-- A tag per finished milestone (`git tag -a milestone-N -m "…"`, then `git push --tags`).
+- A tag per finished milestone (`git tag -a v2-milestone-N -m "…"`, then `git push --tags`). The tags without `v2-` belong to the first build.
 - Godot's generated folders (`.godot/`, `.import/`) stay ignored. `doc/` is versioned, including the art versions in `doc/Art/` (Godot ignores that folder through `doc/.gdignore`).

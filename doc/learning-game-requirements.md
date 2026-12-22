@@ -608,11 +608,11 @@ The first build (December 2026) delivered the original milestones 1 to 4 (Git ta
 
 | # | Milestone | Main requirements | Done |
 |---|---|---|---|
-| 1 | Content: bank format, content objects, validation, config, fonts, input actions | DATA-01 to DATA-12, QT-06, CARD-01 to CARD-07, CFG-01, CFG-02, MOVE-04, 5.2, 5.3 |   |
-| 2 | Fight: fight setup, fight screen as overlay, answer screen with card and why-wrong, interim main menu | QT-01, QT-02, QT-05 to QT-08, FIGHT-01 to FIGHT-14, FIGHT-17, VIS-05, NAV-01, NAV-04, SAVE-09 (learned) |   |
+| 1 | Content: bank format, content objects, validation, config, fonts, input actions | DATA-01 to DATA-12, QT-06, CARD-04, CARD-07, CFG-01, CFG-02, MOVE-04 (actions defined), 5.2, 5.3 | ✓ |
+| 2 | Fight: fight setup, fight screen as overlay, answer screen with card and why-wrong, interim main menu | QT-01, QT-02, QT-05 to QT-08, CARD-03, CARD-06, MOVE-04 (shortcuts), FIGHT-01 to FIGHT-14, FIGHT-17, VIS-05, NAV-01, NAV-04, SAVE-09 (learned) |   |
 | 3 | Progress and spaced repetition: saving, sessions, review | SAVE-01 to SAVE-06, SAVE-08, SRS-01 to SRS-07, SRS-11 to SRS-16, FIGHT-16, NFR-04 |   |
 | 4 | Boss fight for one week and result screen | BOSS-01 to BOSS-03, FIGHT-15, SAVE-09 (floor results) |   |
-| 5 | Real content: the summary skill generates the question banks | GEN-* |   |
+| 5 | Real content: the summary skill generates the question banks | GEN-*, CARD-01, CARD-02, CARD-05 |   |
 | 6 | Dungeon floor: random room grid, walking, book, room enemies, saving a run | DUN-*, MOVE-*, MAZE-*, SAVE-07, NAV-03, QT-03, QT-04, QT-09 to QT-14 |   |
 | 7 | Items, credits, special rooms and records | ITEM-*, CRED-*, ROOM-*, REC-* |   |
 | 8 | Skill tree | TREE-* |   |

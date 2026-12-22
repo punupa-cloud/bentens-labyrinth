@@ -6,11 +6,20 @@ Built with Godot 4.7.2 (GDScript) as part of the COACH module at HSLU.
 
 ## Status
 
-| 1. Question bank format, loading and validation | Done |
-| 2. Fight scene with timer, damage, HP and answer screen, main menu | Done |
-| 3. Saving and session-based spaced repetition, review | Done |
-| 4. Weekly boss fight and result screen | Done |
-| 5. Dungeon floor | Next |
+The first build (December 2026) has a playable version with fights, spaced repetition and a weekly boss. The second build reworks it step by step, starting again from milestone 1.
+
+| Milestone (second build) | Status |
+|---|---|
+| 1. Content: bank format, content objects, validation, config, fonts, input actions | Done |
+| 2. Fight: overlay fight screen, answer screen with card and why-wrong | Next |
+| 3. Progress and spaced repetition | Works from the first build, to be reworked |
+| 4. Boss fight and result screen | Works from the first build, to be reworked |
+| 5. Real content from the summary skill | Open |
+| 6. Dungeon floor | Open |
+| 7. Items, credits, special rooms, records | Open |
+| 8. Skill tree | Open |
+| 9. Polish | Open |
+
 Full plan: [doc/learning-game-requirements.md](doc/learning-game-requirements.md), section 9.
 
 ## Running it
@@ -28,10 +37,11 @@ Unit tests use GUT. Open the GUT panel at the bottom of the editor and click "Ru
 
 | Folder | Contents |
 |---|---|
-| `core/` | Game rules as plain classes: questions, bank validation, damage, fight. No nodes, fully tested |
-| `autoload/` | Services that live for the whole game: `Config`, `ContentDB`, `GameFlow` |
-| `scenes/` | Screens: main menu and fight. Layout in the editor, behaviour in the scripts |
+| `core/` | Game rules as plain classes: content, questions, bank validation, damage, fight, scheduler. No nodes, tested |
+| `autoload/` | Services that live for the whole game: `Config`, `ContentDB`, `ProgressStore`, `GameFlow` |
+| `scenes/` | Screens: main menu, fight and result. Layout in the editor, behaviour in the scripts |
 | `tests/` | GUT tests and the sample bank |
 | `data/` | `config.json` with all tunable values |
+| `ui/` | Shared theme and fonts (Departure Mono, plus a small math font for missing symbols) |
 | `art/` | Sprites used in the game |
 | `doc/` | Requirements, architecture, design notes |
