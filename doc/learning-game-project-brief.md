@@ -73,7 +73,7 @@ The first build (December 2026) delivered milestones 1 to 4 of the original plan
 6. Dungeon floor: random room grid, walking, book, room enemies and saving a run.
 7. Items, credits, special rooms and records.
 8. Skill tree.
-9. Polish: feedback effects, themed bosses, final pixel art.
+9. Polish: feedback effects, music, volume settings, themed bosses, final pixel art.
 
 Each milestone should be usable for studying on its own.
 

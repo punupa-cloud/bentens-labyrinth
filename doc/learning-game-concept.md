@@ -84,6 +84,7 @@ Every floor has one shop and 1 to 3 random special rooms. They are optional, rec
 
 - **Records per floor:** best time and fewest failures, a goal for replays.
 - **Feedback effects:** hit sounds, screen shake, damage numbers.
+- **Music:** background music, with separate volume settings for music and sound effects.
 - **Themed bosses** per subject category, e.g. math, computer science, project.
 
 ## Visual Style

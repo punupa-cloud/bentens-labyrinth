@@ -28,6 +28,7 @@ The interfaces below are the target for the second build. They include what prov
 | `ProgressStore` | Loads and saves the progress file safely (write to a temporary file, then rename) and upgrades older files to the current `schema_version` (SAVE-01 to SAVE-09, NFR-06). Keeps a `.bak` copy of a damaged file. | `load_file(path)`, `save()`, `question_progress(id)`, `subject_progress(code)`, `lernziel_progress(id)`, `floor_progress(id)` and the matching `set_…` functions; later `save_run(data)`, `saved_run()` | 1 to 4, run saving at 6 |
 | `GameData` | Enemy types, themes and the player character as custom Godot `Resource`s (`.tres`), edited in the Inspector (THEME-03) | `enemy_type(id)`, `theme_for(subject)` | 6 |
 | `GameFlow` | Owns the base screen and the overlays (section 4), builds a `FightSetup` for every fight, records answers after each fight and owns the current session and run | `start_lernziel(subject, id)`, `start_review(subject)`, `start_boss(subject, week)`, `end_fight(results, won, seconds)`, `show_result()`, `due_count(subject)`, `to_main_menu()`; later `start_run(week)`, `save_run()`, `continue_run()`, `end_run(won)` | 2 to 4, runs at 6 |
+| `Audio` | The only place that plays sound effects and music. Uses one audio bus for music and one for effects, so each has its own volume (FX-01 to FX-03) | `play_sound(name)`, `play_music(name)`, `set_music_volume(value)`, `set_effects_volume(value)` | 9 |
 
 ### Core logic (plain classes)
 
@@ -72,6 +73,7 @@ flowchart TD
     ContentDB
     ProgressStore
     GameData
+    Audio
   end
   subgraph Core["Core logic"]
     Content["Week, Lernziel, Card, Question"]
@@ -92,10 +94,12 @@ flowchart TD
   SkillTreeScreen --> ProgressStore
   FloorScene --> RunState
   FightScene --> Fight
+  FightScene --> Audio
   GameFlow --> ContentDB
   GameFlow --> ProgressStore
   GameFlow --> Config
   GameFlow --> GameData
+  GameFlow --> Audio
   GameFlow --> Scheduler
   GameFlow --> BossSampler
   GameFlow --> DamageCalculator
@@ -165,6 +169,8 @@ The rule is "call down, signal up":
 | `room_entered(room)` | MapView | Floor | The player walked into a room, its content triggers |
 | `hp_changed`, `credits_changed` | RunState / GameFlow | Hud, shop, other displays | Update every display that shows the value |
 
+**Sound (milestone 9)** follows the same rules: a screen that receives a signal such as `answer_submitted` calls `Audio` directly, and `GameFlow` changes the music when the screen changes. Small parts such as `QuestionPanel` only send their signals, and core logic never plays sounds.
+
 ## 6. Flow: one fight
 
 ```mermaid
@@ -200,7 +206,7 @@ sequenceDiagram
 
 ```
 res://
-├── autoload/      config.gd, content_db.gd, progress_store.gd, game_data.gd, game_flow.gd
+├── autoload/      config.gd, content_db.gd, progress_store.gd, game_data.gd, game_flow.gd, audio.gd
 ├── core/          scheduler.gd, fight.gd, fight_setup.gd, boss_sampler.gd, damage_calculator.gd,
 │   │              bank_validator.gd, answer_checker.gd, maze_generator.gd, run_state.gd
 │   ├── content/   week.gd, lernziel.gd, card.gd
@@ -212,11 +218,13 @@ res://
 ├── data/          config.json
 ├── game_data/     enemy types, themes, player character (.tres)
 ├── art/           sprites, tiles
+├── audio/         sound effects, fallback music
 └── tests/         GUT tests, fixtures/ with test banks
 ```
 
 - **Question banks live in `user://content/`** (on Windows `AppData\Roaming\BentensLabyrinth\content`), one file per subject and week, for example `DMATH-W1.json`. The folder is set in the config (`content_dir`). A new week is just a new file (DATA-03). Banks in `user://content/archive/` are ignored (DATA-12). The main menu has a button that opens the content folder (NAV-04). Tests use their own banks in `tests/fixtures/`.
 - **Progress** is saved in `user://progress.json` (SAVE-01), path set in the config (`progress_file`).
+- **Your own music lives in `user://music/`**, outside git, because the repo is public and copyrighted tracks must not be committed. `audio/` holds free fallback tracks whose licence allows redistribution. `Audio` plays the track from `user://music/` if it exists, otherwise the fallback (milestone 9).
 - **Tests:** GUT (Godot Unit Test) runs the unit tests for `core/` inside Godot (NFR-04). Test scripts extend `GutTest` and live in `tests/`.
 
 ## 8. Art direction and the core
@@ -242,4 +250,4 @@ The first build (December 2026, Git tags `milestone-2` to `milestone-4` and `ler
 | 6 | Dungeon floor | `MazeGenerator`, `RunState` (serializable, `run_results`), Floor scenes, book, room enemies, fill in the blank, matching, `AnswerChecker`, saving a run |
 | 7 | Items, credits, special rooms, records | `Inventory`, `Item`, the other room contents, `GameData` resources |
 | 8 | Skill tree | `SkillTreeScreen` |
-| 9 | Polish | Feedback effects, themed bosses, illustrations, cut-ins |
+| 9 | Polish | Feedback effects, `Audio` with music and volume settings, themed bosses, illustrations, cut-ins |

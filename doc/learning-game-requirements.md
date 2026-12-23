@@ -271,6 +271,8 @@ Design rule: items make mistakes cheaper, but never let the player win without k
 | ID | Requirement | Prio |
 |---|---|---|
 | FX-01 | Answers and damage shall have feedback effects: hit sounds, screen shake and damage numbers. | C |
+| FX-02 | The game shall play background music. | C |
+| FX-03 | The player shall be able to set the volume of music and sound effects separately, down to silent. The chosen volumes are kept after a restart. | C |
 | REC-01 | The game shall store per floor the best time (from run start to boss defeat) and the fewest failures in a winning run. | C |
 | REC-02 | Records shall be shown when selecting a floor, and a new record shall be highlighted after the run. | C |
 | THEME-01 | Each subject shall be assigned a theme category in the config (e.g. math, computer science, project). Each category has its own boss design. | C |
@@ -560,6 +562,7 @@ Screens to be wireframed:
 | Special room screens | Archive, treasure, elite, altar, rest room, trap | 7 |
 | Floor selection | Floors of a subject, cleared state, records | 7 |
 | Skill tree | Lernziel nodes and states | 8 |
+| Settings | Volume of music and of sound effects (FX-03) | 9 |
 
 ---
 
@@ -616,6 +619,6 @@ The first build (December 2026) delivered the original milestones 1 to 4 (Git ta
 | 6 | Dungeon floor: random room grid, walking, book, room enemies, saving a run | DUN-*, MOVE-*, MAZE-*, SAVE-07, NAV-03, QT-03, QT-04, QT-09 to QT-14 |   |
 | 7 | Items, credits, special rooms and records | ITEM-*, CRED-*, ROOM-*, REC-* |   |
 | 8 | Skill tree | TREE-* |   |
-| 9 | Polish: feedback effects, themed bosses, final pixel art, character illustrations | FX-*, THEME-*, VIS-* |   |
+| 9 | Polish: feedback effects, music, volume settings, themed bosses, final pixel art, character illustrations | FX-*, THEME-*, VIS-* |   |
 
 Each milestone shall result in a version that can be used for studying.
